@@ -1,11 +1,4 @@
 {
-  "news": [
-    {
-      "title": "Frohe Weihnachten",
-      "text": "Wir wünschen Ihnen und Ihrer Familie frohe Weihnachten und einen guten Rutsch ins neue Jahr!",
-      "showUntil": "2027-01-06"
-    }
-  ],
   "contact": {
     "owner": "Olga Hanke",
     "street": "Goethestraße 23",
@@ -15,29 +8,81 @@
     "email": "",
     "vatId": ""
   },
+  "news": [
+    {
+      "title": "Frohe Weihnachten",
+      "text": "Wir wünschen Ihnen und Ihrer Familie frohe Weihnachten und einen guten Rutsch ins neue Jahr!",
+      "showUntil": "2027-01-06"
+    }
+  ],
   "hours": {
-    "monday": [{ "from": "08:00", "to": "18:00" }],
-    "tuesday": [{ "from": "08:00", "to": "18:00" }],
-    "wednesday": [{ "from": "08:00", "to": "18:00" }],
-    "thursday": [{ "from": "08:00", "to": "12:00" }],
-    "friday": [{ "from": "08:00", "to": "18:00" }],
+    "monday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "tuesday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "wednesday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "thursday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "friday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
     "saturday": [],
     "sunday": []
   },
   "specialHours": [],
   "team": [
-    { "name": "Olga" },
-    { "name": "Sandy" },
-    { "name": "Lisa" },
-    { "name": "Heike" }
+    {
+      "name": "Olga"
+    },
+    {
+      "name": "Sandy"
+    },
+    {
+      "name": "Lisa"
+    },
+    {
+      "name": "Heike"
+    }
   ],
   "services": [
-    { "name": "Waschen, Schneiden, Föhnen" },
-    { "name": "Färben und Tönen" },
-    { "name": "Strähnen" },
-    { "name": "Dauerwellen" },
-    { "name": "Hochsteckfrisuren" },
-    { "name": "Haarpflege" }
+    {
+      "name": "Waschen, Schneiden, Föhnen"
+    },
+    {
+      "name": "Färben und Tönen"
+    },
+    {
+      "name": "Strähnen"
+    },
+    {
+      "name": "Dauerwellen"
+    },
+    {
+      "name": "Hochsteckfrisuren"
+    },
+    {
+      "name": "Haarpflege"
+    }
   ],
   "snow": true
 }
