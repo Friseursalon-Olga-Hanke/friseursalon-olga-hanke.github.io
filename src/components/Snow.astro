@@ -1,9 +1,5 @@
 ---
-import { salon, today } from '../data/salon';
-
-// Checked at build time, so the season starts and ends with the first build after each date.
-const monthAndDay = today.slice(5);
-const isSeason = monthAndDay >= '12-01' || monthAndDay <= '01-06';
+import { salon } from '../data/salon';
 
 // Evenly scattered but irregular looking values that stay the same in every build
 const scatter = (index: number, seed: number, min: number, max: number) =>
@@ -25,7 +21,7 @@ const flakes = Array.from({ length: 108 }, (_, i) => {
 ---
 
 {
-  salon.snow && isSeason && (
+  salon.snow && (
     <div class="snow" aria-hidden="true">
       {flakes.map((style) => <span style={style} />)}
     </div>

@@ -37,13 +37,13 @@ content:
         description: Kein Eintrag bedeutet geschlossen. Bei einer Mittagspause zwei Einträge anlegen.
         type: object
         fields:
-          - { name: monday, label: Montag, component: timeRange, list: true }
-          - { name: tuesday, label: Dienstag, component: timeRange, list: true }
-          - { name: wednesday, label: Mittwoch, component: timeRange, list: true }
-          - { name: thursday, label: Donnerstag, component: timeRange, list: true }
-          - { name: friday, label: Freitag, component: timeRange, list: true }
-          - { name: saturday, label: Samstag, component: timeRange, list: true }
-          - { name: sunday, label: Sonntag, component: timeRange, list: true }
+          - { name: monday, label: Montag, component: timeRange }
+          - { name: tuesday, label: Dienstag, component: timeRange }
+          - { name: wednesday, label: Mittwoch, component: timeRange }
+          - { name: thursday, label: Donnerstag, component: timeRange }
+          - { name: friday, label: Freitag, component: timeRange }
+          - { name: saturday, label: Samstag, component: timeRange }
+          - { name: sunday, label: Sonntag, component: timeRange }
       - name: specialHours
         label: Abweichende Zeiten (Urlaub, Feiertage)
         type: object
@@ -66,13 +66,11 @@ content:
           - name: hours
             label: Zeiten (kein Eintrag bedeutet geschlossen)
             component: timeRange
-            list: true
       - name: team
         label: Unser Team
         type: object
         list:
-          collapsible:
-            summary: '{name}'
+          collapsible: false
         fields:
           - name: name
             label: Vorname
@@ -82,21 +80,21 @@ content:
         label: Leistungen
         type: object
         list:
-          collapsible:
-            summary: '{name}'
+          collapsible: false
         fields:
           - name: name
             label: Bezeichnung
             type: string
             required: true
       - name: snow
-        label: Schneeflocken im Winter
-        description: Eingeschaltet schneit es jedes Jahr vom 1. Dezember bis 6. Januar.
+        label: Schneeflocken
         type: boolean
 
 components:
   timeRange:
     type: object
+    list:
+      collapsible: false
     fields:
       - name: from
         label: Von
