@@ -123,12 +123,13 @@ content:
         default: winter
         options:
           values:
-            - { value: auto, label: 🗓️ Automatisch nach Jahreszeit }
             - { value: winter, label: ❄️ Winter }
             - { value: spring, label: 🌷 Frühling }
             - { value: summer, label: ☀️ Sommer }
             - { value: autumn, label: 🍂 Herbst }
             - { value: original, label: ✂️ Original }
+            # Last, because the CMS moves the selected option to the top and keeps the order of the rest
+            - { value: auto, label: 🗓️ Automatisch nach Jahreszeit }
       - name: font
         label: Schriftart
         description: Ändert die Schrift des Salonnamens. „Original“ ähnelt dem bisherigen Logo und gilt auch für die Überschriften. [Vorschau ansehen](https://friseursalon-olga-hanke.github.io/vorschau/)
