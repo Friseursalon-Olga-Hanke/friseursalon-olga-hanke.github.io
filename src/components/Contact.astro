@@ -85,18 +85,13 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, '')}`;
           <dt class="text-sm opacity-70">Telefon</dt>
           <dd><a href={phoneHref} class="link link-primary link-hover">{contact.phone}</a></dd>
         </div>
-        {
-          contact.email && (
-            <div>
-              <dt class="text-sm opacity-70">E-Mail</dt>
-              <dd>
-                <a href={`mailto:${contact.email}`} class="link link-primary link-hover break-all">
-                  {contact.email}
-                </a>
-              </dd>
-            </div>
-          )
-        }
+        {/* The email is only in the Impressum, so that nobody asks for appointments by email */}
+        <div>
+          <dt class="text-sm opacity-70">Termine</dt>
+          <dd class="max-w-sm">
+            Am Telefon oder direkt im Salon. Wenn wir gerade Zeit haben, gern auch spontan.
+          </dd>
+        </div>
       </dl>
     </div>
   </div>
