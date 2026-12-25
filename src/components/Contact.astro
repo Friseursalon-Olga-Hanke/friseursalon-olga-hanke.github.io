@@ -36,7 +36,7 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, '')}`;
               <dt>{name}</dt>
               <dd class="text-right tabular-nums">
                 {ranges.map((range) => <div>{formatRange(range)}</div>)}
-                {ranges.length === 0 && <span class="opacity-70">geschlossen</span>}
+                {ranges.length === 0 && 'geschlossen'}
               </dd>
             </div>
           ))
