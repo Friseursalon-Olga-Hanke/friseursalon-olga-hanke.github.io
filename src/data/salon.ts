@@ -68,7 +68,7 @@ const schema = z.strictObject({
     .nullish()
     .transform((entries) => entries ?? []),
   team: z
-    .array(z.strictObject({ name: z.string().trim().min(1) }))
+    .array(z.strictObject({ name: z.string().trim().min(1), role: optional(z.string().trim()) }))
     .nullish()
     .transform((entries) => entries ?? []),
   services: z

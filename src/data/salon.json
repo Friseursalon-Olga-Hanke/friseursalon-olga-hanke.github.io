@@ -52,7 +52,8 @@
   "specialHours": [],
   "team": [
     {
-      "name": "Olga"
+      "name": "Olga",
+      "role": "Inhaberin"
     }
   ],
   "services": [

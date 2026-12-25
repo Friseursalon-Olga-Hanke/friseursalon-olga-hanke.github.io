@@ -88,6 +88,10 @@ content:
             label: Vorname
             type: string
             required: true
+          - name: role
+            label: Aufgabe
+            description: Zum Beispiel Inhaberin oder Friseurin. Kann leer bleiben.
+            type: string
 
   - name: services
     label: Leistungen
