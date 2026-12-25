@@ -5,9 +5,10 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  noindex?: boolean;
 }
 
-const { title } = Astro.props;
+const { title, noindex = false } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,6 +18,7 @@ const { title } = Astro.props;
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
+    {noindex && <meta name="robots" content="noindex" />}
   </head>
   <body class="bg-base-200 relative isolate flex min-h-screen flex-col">
     <slot />

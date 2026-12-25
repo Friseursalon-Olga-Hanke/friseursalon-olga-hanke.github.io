@@ -116,20 +116,20 @@ content:
     fields:
       - name: theme
         label: Farben
-        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. Bei „Winter“ schneit es. „Original“ sind die Farben des bisherigen Logos.
+        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. Bei „Winter“ schneit es. „Original“ sind die Farben des bisherigen Logos. [Vorschau ansehen](https://friseursalon-olga-hanke.github.io/vorschau/)
         type: select
         required: true
         default: winter
         options:
           values:
-            - { value: winter, label: Winter }
-            - { value: spring, label: Frühling }
-            - { value: summer, label: Sommer }
-            - { value: autumn, label: Herbst }
-            - { value: original, label: Original }
+            - { value: winter, label: ❄️ Winter }
+            - { value: spring, label: 🌷 Frühling }
+            - { value: summer, label: ☀️ Sommer }
+            - { value: autumn, label: 🍂 Herbst }
+            - { value: original, label: ✂️ Original }
       - name: font
         label: Schriftart
-        description: Ändert die Schrift des Salonnamens. „Original“ ähnelt dem bisherigen Logo und gilt auch für die Überschriften.
+        description: Ändert die Schrift des Salonnamens. „Original“ ähnelt dem bisherigen Logo und gilt auch für die Überschriften. [Vorschau ansehen](https://friseursalon-olga-hanke.github.io/vorschau/)
         type: select
         required: true
         default: modern

@@ -87,6 +87,7 @@ const schema = z.strictObject({
 });
 
 export type Theme = z.infer<typeof schema>['theme'];
+export type Font = z.infer<typeof schema>['font'];
 export type TimeRange = z.infer<typeof timeRange>;
 
 const result = schema.safeParse(raw);

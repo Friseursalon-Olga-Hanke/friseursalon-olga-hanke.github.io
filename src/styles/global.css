@@ -18,21 +18,29 @@
   --font-brand: "Fraunces Variable", serif;
 }
 
-/* One block per value of "font" in salon.json, "modern" is the default above. The browser only
-   downloads the fonts that the page uses. */
+/* "modern" in salon.json, followed by one block for each of the other values. The browser only
+   downloads the fonts that the page uses. The preview page nests data-font, so every value has to
+   be reset here. */
+[data-font] {
+  --font-brand: "Fraunces Variable", serif;
+  --brand-tracking: -0.025em;
+  --brand-size-adjust: none;
+}
+
+.font-brand {
+  font-size-adjust: var(--brand-size-adjust);
+}
+
 [data-font="classic"] {
   --font-brand: "Merienda Variable", cursive;
 }
 
 [data-font="playful"] {
   --font-brand: "Dancing Script Variable", cursive;
-
   /* Tighter letter spacing would break the joins between the letters of this script. Its
      lowercase letters are small, so scale them up to match the other fonts. */
-  .font-brand {
-    letter-spacing: normal;
-    font-size-adjust: 0.42;
-  }
+  --brand-tracking: normal;
+  --brand-size-adjust: 0.42;
 }
 
 /* Proza Libre is the closest open font to the lettering of the old logo,
