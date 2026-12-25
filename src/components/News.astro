@@ -9,15 +9,15 @@ const isCarousel = news.length > 1;
 
 // The tabindex makes the carousel scrollable with the arrow keys.
 const scrollRegion = isCarousel
-  ? ({ tabindex: 0, role: 'region', 'aria-label': 'Neuigkeiten, seitlich scrollbar' } as const)
+  ? ({ tabindex: 0, role: 'region', 'aria-label': 'Aktuelles, seitlich scrollbar' } as const)
   : {};
 ---
 
 {
   news.length > 0 && (
-    <section id="neuigkeiten" class="pt-20 lg:pt-28">
+    <section id="aktuelles" class="pt-20 lg:pt-28">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 sm:px-10 lg:px-16">
-        <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Neuigkeiten</h2>
+        <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Aktuelles</h2>
         {/* Stays hidden without JS and when all cards fit next to each other */}
         {isCarousel && (
           <div id="news-arrows" class="flex gap-2" hidden>

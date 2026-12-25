@@ -5,7 +5,7 @@
 
 content:
   - name: news
-    label: Neuigkeiten
+    label: Aktuelles
     type: file
     path: src/data/news.json
     fields:
