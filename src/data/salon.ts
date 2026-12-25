@@ -19,12 +19,9 @@ const timeRange = z
 // An empty list means closed. The CMS may save an empty list as null or drop the key.
 const timeRanges = z
   .array(timeRange)
+  .max(1, 'Only one time range per day is supported')
   .nullish()
-  .transform((ranges) => ranges ?? [])
-  .refine(
-    (ranges) => ranges.every((range, i) => i === 0 || ranges[i - 1].to <= range.from),
-    'Time ranges must be in order and must not overlap',
-  );
+  .transform((ranges) => ranges ?? []);
 
 const optional = <T extends z.ZodType>(schema: T) =>
   z.preprocess((value) => (value === '' || value === null ? undefined : value), schema.optional());

@@ -40,7 +40,7 @@ content:
     fields:
       - name: hours
         label: Reguläre Zeiten
-        description: Kein Eintrag bedeutet geschlossen. Bei einer Mittagspause zwei Einträge anlegen. Uhrzeiten wie 8 oder 8:30 eingeben.
+        description: Kein Eintrag bedeutet geschlossen. Uhrzeiten wie 8 oder 8:30 eingeben.
         type: object
         fields:
           - { name: monday, label: Montag, component: timeRange }
@@ -143,8 +143,10 @@ content:
 components:
   timeRange:
     type: object
+    # A list, because an empty one means closed. "max" hides the button for a second entry.
     list:
       collapsible: false
+      max: 1
     fields:
       - name: from
         label: Von
