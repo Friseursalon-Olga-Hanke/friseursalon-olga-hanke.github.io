@@ -72,23 +72,23 @@
   --noise: 0;
 }
 
-/* Sand, sun and sea */
+/* Sunset: peach, orange and raspberry */
 @plugin "daisyui/theme" {
   name: "salon-summer";
   default: false;
   color-scheme: light;
-  --color-base-100: #fffdf7;
-  --color-base-200: #fff3d9;
-  --color-base-300: #f6e3b8;
-  --color-base-content: #1f3440;
-  --color-primary: #00677a;
+  --color-base-100: #fff8f3;
+  --color-base-200: #ffe8d9;
+  --color-base-300: #f7d3bd;
+  --color-base-content: #43202c;
+  --color-primary: #b3264a;
   --color-primary-content: #ffffff;
-  --color-secondary: #f0a028;
-  --color-secondary-content: #1f3440;
-  --color-accent: #1f3440;
-  --color-accent-content: #fff3d9;
-  --color-neutral: #1f3440;
-  --color-neutral-content: #fff3d9;
+  --color-secondary: #f7943a;
+  --color-secondary-content: #43202c;
+  --color-accent: #43202c;
+  --color-accent-content: #ffe8d9;
+  --color-neutral: #43202c;
+  --color-neutral-content: #ffe8d9;
   --color-info: oklch(74% 0.16 233);
   --color-info-content: oklch(29% 0.07 243);
   --color-success: oklch(79% 0.21 152);

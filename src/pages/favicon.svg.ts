@@ -7,7 +7,7 @@ import { salon, type Theme } from '../data/salon';
 const colors: Record<Theme, [background: string, left: string, right: string]> = {
   winter: ['#00111d', '#ffffff', '#f2c69c'],
   spring: ['#edf5e8', '#5f9e6e', '#a62f67'],
-  summer: ['#fff3d9', '#f0a028', '#00677a'],
+  summer: ['#ffe8d9', '#f7943a', '#b3264a'],
   autumn: ['#29160f', '#f5e3d0', '#f09a4a'],
   original: ['#cfd0d1', '#ffffff', '#af1714'],
 };
