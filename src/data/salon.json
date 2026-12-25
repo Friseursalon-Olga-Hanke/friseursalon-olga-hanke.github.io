@@ -99,6 +99,18 @@
           "to": "12"
         }
       ]
+    },
+    {
+      "label": "Feiertag",
+      "firstDay": "2026-12-25",
+      "lastDay": "",
+      "hours": []
+    },
+    {
+      "label": "Feiertag",
+      "firstDay": "2026-12-26",
+      "lastDay": "",
+      "hours": []
     }
   ]
 }
