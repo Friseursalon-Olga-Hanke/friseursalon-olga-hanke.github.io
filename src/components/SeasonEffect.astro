@@ -1,0 +1,237 @@
+---
+import Bee from '../assets/season/bee.svg';
+import BeechLeaf from '../assets/season/beech-leaf.svg';
+import MapleLeaf from '../assets/season/maple-leaf.svg';
+import TeaLeaf from '../assets/season/tea-leaf.svg';
+import { salon, type Theme } from '../data/salon';
+
+type Range = [min: number, max: number];
+
+interface Effect {
+  count: number;
+  /** Without shapes, the particles are plain dots */
+  shapes?: (typeof TeaLeaf)[];
+  /** Not needed for shapes that bring their own colours */
+  colors?: string[];
+  /** Width in px */
+  size: Range;
+  opacity: Range;
+  /** Movement across the flight direction in px */
+  sway: Range;
+  /** Seconds for the way across the whole page */
+  duration: Range;
+}
+
+const effects: Record<Theme, Effect | undefined> = {
+  winter: {
+    count: 108,
+    colors: ['white'],
+    size: [2, 6],
+    opacity: [0.2, 0.6],
+    sway: [10, 40],
+    duration: [40, 90],
+  },
+  spring: {
+    count: 44,
+    shapes: [TeaLeaf],
+    colors: ['#5f9e6e', '#86b36a', '#47855a', '#a3c27a'],
+    size: [12, 22],
+    opacity: [0.5, 0.85],
+    sway: [30, 90],
+    duration: [50, 95],
+  },
+  summer: {
+    count: 14,
+    shapes: [Bee],
+    size: [20, 32],
+    opacity: [0.75, 0.95],
+    sway: [20, 60],
+    duration: [22, 42],
+  },
+  autumn: {
+    count: 40,
+    shapes: [MapleLeaf, BeechLeaf],
+    colors: ['#b5402a', '#cc5a2c', '#96302a'],
+    size: [17, 32],
+    opacity: [0.5, 0.85],
+    sway: [50, 130],
+    duration: [45, 85],
+  },
+  original: undefined,
+};
+
+// All of them on the dev server, where DevSwitcher.astro shows the one of the selected theme
+const themes = import.meta.env.DEV ? (Object.keys(effects) as Theme[]) : [salon.theme];
+
+// Evenly scattered but irregular looking values that stay the same in every build
+const scatter = (index: number, seed: number, [min, max]: Range) =>
+  Number((min + ((index * seed) % 1) * (max - min)).toFixed(2));
+
+const createParticles = (effect: Effect) =>
+  Array.from({ length: effect.count }, (_, i) => {
+    const n = i + 1;
+    const duration = scatter(n, 0.7549, effect.duration);
+    return {
+      Shape: effect.shapes?.[i % effect.shapes.length],
+      style: {
+        color: effect.colors?.[i % effect.colors.length],
+        '--position': `${scatter(n, 0.618, [0, 100])}%`,
+        '--size': `${scatter(n, 0.5698, effect.size)}px`,
+        '--opacity': scatter(n, 0.4142, effect.opacity),
+        '--sway': `${scatter(n, 0.3247, effect.sway)}px`,
+        '--duration': `${duration}s`,
+        '--sway-duration': `${scatter(n, 0.2361, [4, 8])}s`,
+        // Negative delays start the particles in mid-air instead of all at the edge
+        '--delay': `-${scatter(n, 0.8393, [0, duration])}s`,
+      },
+    };
+  });
+---
+
+{
+  themes.map((theme) => {
+    const effect = effects[theme];
+    return (
+      effect && (
+        <div class:list={['effect', theme]} aria-hidden="true">
+          {createParticles(effect).map(({ Shape, style }) => (
+            <span class:list={{ dot: !Shape }} style={style}>
+              {Shape && <Shape />}
+            </span>
+          ))}
+        </div>
+      )
+    );
+  })
+}
+
+<style>
+  /* Spans the whole page height, so the particles scroll along with the content. The negative
+     z-index puts them behind the content, but still above the page background, because the body
+     is positioned and its own stacking context (see Layout.astro). */
+  .effect {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    pointer-events: none;
+    container-type: size;
+  }
+
+  span {
+    position: absolute;
+    top: -40px;
+    left: var(--position);
+    width: var(--size);
+    opacity: var(--opacity);
+    animation:
+      fall var(--duration) linear var(--delay) infinite,
+      sway var(--sway-duration) ease-in-out var(--delay) infinite alternate;
+  }
+
+  .dot {
+    height: var(--size);
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  span :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Tea leaves tumble through the air */
+  .spring :global(svg) {
+    animation: tumble calc(var(--sway-duration) * 2) linear var(--delay) infinite;
+  }
+
+  /* Autumn leaves rock back and forth in time with the sideways movement */
+  .autumn :global(svg) {
+    --tilt: 55deg;
+    animation: rock var(--sway-duration) ease-in-out var(--delay) infinite alternate;
+  }
+
+  /* Bees fly across the page, every other one from right to left */
+  .summer {
+    span {
+      top: var(--position);
+      left: -40px;
+      animation-name: fly, bob;
+    }
+
+    :global(svg) {
+      --tilt: 7deg;
+      animation: rock calc(var(--sway-duration) / 4) ease-in-out var(--delay) infinite alternate;
+    }
+
+    span:nth-child(even) {
+      animation-direction: reverse, alternate;
+
+      :global(svg) {
+        scale: -1 1;
+      }
+    }
+
+    /* Two steps look like flapping and need far fewer repaints than a smooth movement */
+    :global(.wings) {
+      transform-box: fill-box;
+      transform-origin: bottom;
+      animation: flap 0.16s steps(2, jump-none) infinite alternate;
+    }
+  }
+
+  @keyframes fall {
+    to {
+      translate: 0 calc(100cqh + 40px);
+    }
+  }
+
+  @keyframes sway {
+    to {
+      transform: translateX(var(--sway));
+    }
+  }
+
+  @keyframes fly {
+    to {
+      translate: calc(100cqw + 40px) 0;
+    }
+  }
+
+  @keyframes bob {
+    to {
+      transform: translateY(var(--sway));
+    }
+  }
+
+  @keyframes flap {
+    to {
+      transform: scaleY(0.6);
+    }
+  }
+
+  @keyframes tumble {
+    from {
+      transform: rotate(20deg) rotate3d(1, 0.5, 0.3, 0turn);
+    }
+    to {
+      transform: rotate(20deg) rotate3d(1, 0.5, 0.3, 1turn);
+    }
+  }
+
+  @keyframes rock {
+    from {
+      transform: rotate(calc(var(--tilt) * -1));
+    }
+    to {
+      transform: rotate(var(--tilt));
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .effect {
+      display: none;
+    }
+  }
+</style>

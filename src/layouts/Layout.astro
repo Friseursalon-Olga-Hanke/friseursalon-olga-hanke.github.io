@@ -1,5 +1,6 @@
 ---
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+import DevSwitcher from '../components/DevSwitcher.astro';
 import Footer from '../components/Footer.astro';
 import { salon } from '../data/salon';
 import '../styles/global.css';
@@ -28,6 +29,8 @@ const { title, description, noindex = false } = Astro.props;
     {noindex && <meta name="robots" content="noindex" />}
   </head>
   <body class="bg-base-200 relative isolate flex min-h-screen flex-col">
+    {/* First, so a saved choice applies before the page shows up */}
+    {import.meta.env.DEV && <DevSwitcher />}
     <slot />
     <Footer />
   </body>

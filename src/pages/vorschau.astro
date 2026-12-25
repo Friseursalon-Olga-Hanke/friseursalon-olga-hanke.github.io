@@ -2,23 +2,9 @@
 // Shows the salon name in every colour and font. Only linked from the CMS form, because its select
 // fields can't show images.
 import Strands from '../assets/strands.svg';
-import { salon, type Font, type Theme } from '../data/salon';
+import { fontLabels, themeLabels } from '../data/designLabels';
+import { salon } from '../data/salon';
 import Layout from '../layouts/Layout.astro';
-
-// Same labels and order as in .pages.yml
-const themes: Record<Theme, string> = {
-  winter: '❄️ Winter',
-  spring: '🌷 Frühling',
-  summer: '☀️ Sommer',
-  autumn: '🍂 Herbst',
-  original: '✂️ Original',
-};
-const fonts: Record<Font, string> = {
-  modern: 'Modern',
-  classic: 'Klassisch',
-  playful: 'Verspielt',
-  original: 'Original',
-};
 ---
 
 <Layout title="Vorschau – Friseursalon Olga Hanke" noindex>
@@ -28,11 +14,11 @@ const fonts: Record<Font, string> = {
       So sieht der Salonname in jeder Kombination aus.
     </p>
     {
-      Object.entries(themes).map(([theme, themeLabel]) => (
+      Object.entries(themeLabels).map(([theme, themeLabel]) => (
         <section class="mt-12">
           <h2 class="text-2xl font-semibold">{themeLabel}</h2>
           <ul class="mt-4 grid gap-6 min-[30rem]:grid-cols-2 lg:grid-cols-4">
-            {Object.entries(fonts).map(([font, fontLabel]) => (
+            {Object.entries(fontLabels).map(([font, fontLabel]) => (
               <li>
                 <div
                   data-theme={`salon-${theme}`}

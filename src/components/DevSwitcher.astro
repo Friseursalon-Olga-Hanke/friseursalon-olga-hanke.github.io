@@ -1,0 +1,79 @@
+---
+// Switches theme and font on the dev server without touching design.json. Layout.astro leaves it
+// out of the build. The styles and the script are inline, and there are no Tailwind or daisyUI
+// classes, because those would end up in the CSS of the live site.
+import { fontLabels, themeLabels } from '../data/designLabels';
+import { salon } from '../data/salon';
+
+const selects = [
+  { key: 'theme', label: 'Thema', prefix: 'salon-', options: themeLabels, current: themeLabels[salon.theme] },
+  { key: 'font', label: 'Schriftart', prefix: '', options: fontLabels, current: fontLabels[salon.font] },
+];
+
+// On the dev server, SeasonEffect.astro renders the effects of all themes
+const hideOtherEffects = Object.keys(themeLabels)
+  .map((theme) => `html:not([data-theme="salon-${theme}"]) .effect.${theme}`)
+  .join(',');
+---
+
+<div class="dev-switcher">
+  {
+    selects.map(({ key, label, prefix, options, current }) => (
+      <select aria-label={label} data-key={key} data-prefix={prefix} autocomplete="off">
+        <option value="">Wie im CMS ({current})</option>
+        {Object.entries(options).map(([value, optionLabel]) => (
+          <option value={value}>{optionLabel}</option>
+        ))}
+      </select>
+    ))
+  }
+</div>
+
+<style is:inline set:html={`${hideOtherEffects} { display: none; }`}></style>
+<style is:inline>
+  .dev-switcher {
+    position: fixed;
+    bottom: 12px;
+    left: 12px;
+    z-index: 1000;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 8px;
+    background: #222;
+    color-scheme: dark;
+  }
+
+  .dev-switcher select {
+    padding: 4px 6px;
+    border: 1px solid #666;
+    border-radius: 4px;
+    background: #333;
+    color: #fff;
+    font: 13px system-ui, sans-serif;
+  }
+</style>
+
+<script is:inline>
+  for (const select of document.querySelectorAll('.dev-switcher select')) {
+    const { key, prefix } = select.dataset;
+    const root = document.documentElement;
+    const original = root.dataset[key];
+    const storageKey = `dev-${key}`;
+
+    const apply = () => {
+      root.dataset[key] = select.value ? prefix + select.value : original;
+    };
+
+    select.value = localStorage.getItem(storageKey) ?? '';
+    // The stored value may no longer exist
+    if (select.selectedIndex < 0) select.value = '';
+    apply();
+
+    select.addEventListener('change', () => {
+      localStorage.setItem(storageKey, select.value);
+      apply();
+    });
+  }
+</script>

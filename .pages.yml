@@ -117,7 +117,7 @@ content:
     fields:
       - name: theme
         label: Farben
-        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. Bei „Winter“ schneit es. „Original“ sind die Farben des bisherigen Logos. [Vorschau ansehen](https://friseursalon-olga-hanke.github.io/vorschau/)
+        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. Dazu passend fliegen Schneeflocken, Teeblätter, Bienen oder Herbstblätter über die Startseite. „Original“ sind die Farben des bisherigen Logos, ohne Effekt. [Vorschau ansehen](https://friseursalon-olga-hanke.github.io/vorschau/)
         type: select
         required: true
         default: winter

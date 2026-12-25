@@ -2,8 +2,8 @@
 import Contact from '../components/Contact.astro';
 import Hero from '../components/Hero.astro';
 import News from '../components/News.astro';
+import SeasonEffect from '../components/SeasonEffect.astro';
 import Services from '../components/Services.astro';
-import Snow from '../components/Snow.astro';
 import StructuredData from '../components/StructuredData.astro';
 import Team from '../components/Team.astro';
 import { salon } from '../data/salon';
@@ -14,7 +14,7 @@ const description = `Friseursalon Olga Hanke in ${salon.contact.city}: Leistunge
 
 <Layout title="Friseursalon Olga Hanke" description={description}>
   <StructuredData />
-  <Snow />
+  <SeasonEffect />
   <main>
     <Hero />
     <News />
