@@ -15,14 +15,14 @@ const lastUpdated = new Intl.DateTimeFormat('de-DE', {
 
 <footer class="mt-auto">
   <div class="mx-auto max-w-7xl px-6 pb-10 sm:px-10 lg:px-16">
-    <div class="border-base-content/15 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t pt-6">
+    <div class="border-base-content/15 flex flex-col items-center gap-x-8 gap-y-5 border-t pt-6 landscape:flex-row landscape:flex-wrap landscape:justify-between">
       <a href="/" class="font-brand flex items-center gap-4 leading-tight font-semibold">
         <Strands class="h-14 w-auto" aria-hidden="true" />
         <span><span class="text-primary text-xl">Friseursalon</span><br />Olga Hanke</span>
       </a>
-      <div class="space-y-1 sm:text-right">
+      <div class="space-y-1 text-center landscape:text-right">
         <p class="opacity-70">Zuletzt aktualisiert: {lastUpdated}</p>
-        <nav class="flex gap-6 sm:justify-end" aria-label="Rechtliches">
+        <nav class="flex justify-center gap-6 landscape:justify-end" aria-label="Rechtliches">
           <a href="/impressum/" class="link link-hover">Impressum</a>
           <a href="/datenschutz/" class="link link-hover">Datenschutz</a>
         </nav>
