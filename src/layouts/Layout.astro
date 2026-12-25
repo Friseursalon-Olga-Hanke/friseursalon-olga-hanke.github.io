@@ -18,6 +18,8 @@ const { title, description, noindex = false } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {/* Proves ownership to Google Search Console, which checks it again from time to time */}
+    <meta name="google-site-verification" content="XMM0NQIpeaKxWbUDIwedsJXvhI7ndEcslEBhco_aVn0" />
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {noindex && <meta name="robots" content="noindex" />}
