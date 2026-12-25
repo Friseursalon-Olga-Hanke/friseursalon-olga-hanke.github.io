@@ -1,0 +1,26 @@
+---
+import { execFileSync } from 'node:child_process';
+
+// Date of the last commit, because every CMS save is one. The build date would change with
+// every nightly build.
+const lastCommit = execFileSync('git', ['log', '-1', '--format=%cI'], { encoding: 'utf8' }).trim();
+const lastUpdated = new Intl.DateTimeFormat('de-DE', {
+  day: '2-digit',
+  month: '2-digit',
+  year: 'numeric',
+  timeZone: 'Europe/Berlin',
+}).format(new Date(lastCommit));
+---
+
+<footer class="mt-auto">
+  <div class="mx-auto max-w-7xl px-6 pb-10 sm:px-10 lg:px-16">
+    <div class="border-base-content/15 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t pt-6">
+      <a href="/" class="link link-hover">Friseursalon Olga Hanke</a>
+      <p class="opacity-70">Zuletzt aktualisiert: {lastUpdated}</p>
+      <nav class="flex gap-6" aria-label="Rechtliches">
+        <a href="/impressum/" class="link link-hover">Impressum</a>
+        <a href="/datenschutz/" class="link link-hover">Datenschutz</a>
+      </nav>
+    </div>
+  </div>
+</footer>

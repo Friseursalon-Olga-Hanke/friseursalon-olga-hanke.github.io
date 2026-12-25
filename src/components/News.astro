@@ -1,7 +1,10 @@
 ---
 import { salon, today } from '../data/salon';
 
-const news = salon.news.filter(({ showUntil }) => !showUntil || showUntil >= today);
+// The CMS appends new entries at the end of the list, so reverse it to show the newest first.
+const news = salon.news
+  .filter(({ showUntil }) => !showUntil || showUntil >= today)
+  .toReversed();
 const isCarousel = news.length > 1;
 
 // The tabindex makes the carousel scrollable with the arrow keys.

@@ -7,11 +7,13 @@
     }
   ],
   "contact": {
+    "owner": "Olga Hanke",
     "street": "Goethestraße 23",
     "postalCode": "06862",
     "city": "Roßlau (Elbe)",
     "phone": "034901 82483",
-    "email": ""
+    "email": "",
+    "vatId": ""
   },
   "hours": {
     "monday": [{ "from": "08:00", "to": "18:00" }],
@@ -36,5 +38,6 @@
     { "name": "Dauerwellen" },
     { "name": "Hochsteckfrisuren" },
     { "name": "Haarpflege" }
-  ]
+  ],
+  "snow": true
 }

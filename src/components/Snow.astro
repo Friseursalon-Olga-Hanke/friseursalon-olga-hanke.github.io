@@ -1,5 +1,5 @@
 ---
-import { today } from '../data/salon';
+import { salon, today } from '../data/salon';
 
 // Checked at build time, so the season starts and ends with the first build after each date.
 const monthAndDay = today.slice(5);
@@ -25,7 +25,7 @@ const flakes = Array.from({ length: 108 }, (_, i) => {
 ---
 
 {
-  isSeason && (
+  salon.snow && isSeason && (
     <div class="snow" aria-hidden="true">
       {flakes.map((style) => <span style={style} />)}
     </div>

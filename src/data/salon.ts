@@ -34,11 +34,13 @@ const schema = z.strictObject({
     .nullish()
     .transform((entries) => entries ?? []),
   contact: z.strictObject({
+    owner: z.string().trim().min(1),
     street: z.string().trim().min(1),
     postalCode: z.string().regex(/^\d{5}$/, 'Postal code must have 5 digits'),
     city: z.string().trim().min(1),
     phone: z.string().regex(/^\+?[\d\s/()-]{5,}$/, 'Phone number contains invalid characters'),
     email: optional(z.email()),
+    vatId: optional(z.string().regex(/^DE\d{9}$/, 'VAT ID must look like DE123456789')),
   }),
   hours: z.strictObject({
     monday: timeRanges,
@@ -66,13 +68,14 @@ const schema = z.strictObject({
     .nullish()
     .transform((entries) => entries ?? []),
   team: z
-    .array(z.strictObject({ name: z.string().trim().min(1), role: optional(z.string().trim()) }))
+    .array(z.strictObject({ name: z.string().trim().min(1) }))
     .nullish()
     .transform((entries) => entries ?? []),
   services: z
     .array(z.strictObject({ name: z.string().trim().min(1) }))
     .nullish()
     .transform((entries) => entries ?? []),
+  snow: z.boolean(),
 });
 
 export type TimeRange = z.infer<typeof timeRange>;

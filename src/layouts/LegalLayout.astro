@@ -1,0 +1,40 @@
+---
+import Layout from './Layout.astro';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<Layout title={`${title} – Friseursalon Olga Hanke`}>
+  <main class="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
+    <a href="/" class="link link-primary link-hover">← Zur Startseite</a>
+    <h1 class="mt-8 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
+    <div class="legal mt-10 max-w-3xl leading-relaxed">
+      <slot />
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  @reference "../styles/global.css";
+
+  .legal {
+    h2 {
+      @apply mt-10 mb-3 text-xl font-semibold;
+    }
+    p,
+    ul,
+    address {
+      @apply mb-4;
+    }
+    ul {
+      @apply list-disc pl-5;
+    }
+    a {
+      @apply text-primary underline underline-offset-2;
+    }
+  }
+</style>

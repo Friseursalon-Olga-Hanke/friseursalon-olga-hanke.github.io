@@ -1,4 +1,5 @@
 ---
+import Footer from '../components/Footer.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -16,7 +17,8 @@ const { title } = Astro.props;
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
-  <body class="bg-base-200 relative isolate min-h-screen">
+  <body class="bg-base-200 relative isolate flex min-h-screen flex-col">
     <slot />
+    <Footer />
   </body>
 </html>

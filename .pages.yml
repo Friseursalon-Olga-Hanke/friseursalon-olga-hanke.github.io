@@ -1,5 +1,11 @@
 # Pages CMS form for src/data/salon.json. Keep in sync with the schema in src/data/salon.ts.
 # Labels are German because the salon owner edits the content here.
+# "contact" is left out on purpose because it is fixed. Without "merge", saving the form would
+# delete every key that is not listed here.
+settings:
+  content:
+    merge: true
+
 content:
   - name: salon
     label: Inhalte der Website
@@ -8,6 +14,7 @@ content:
     fields:
       - name: news
         label: Neuigkeiten
+        description: Neue Einträge einfach unten hinzufügen. Auf der Website steht der neueste immer vorne.
         type: object
         list:
           collapsible:
@@ -25,35 +32,6 @@ content:
             label: Anzeigen bis (leer lassen für unbegrenzt)
             type: date
             default: ''
-      - name: contact
-        label: Kontakt
-        type: object
-        fields:
-          - name: street
-            label: Straße und Hausnummer
-            type: string
-            required: true
-          - name: postalCode
-            label: Postleitzahl
-            type: string
-            required: true
-            pattern:
-              regex: '^\d{5}$'
-              message: Bitte 5 Ziffern eingeben
-          - name: city
-            label: Ort
-            type: string
-            required: true
-          - name: phone
-            label: Telefon
-            type: string
-            required: true
-            pattern:
-              regex: '^\+?[\d\s/()-]{5,}$'
-              message: Bitte nur Ziffern, Leerzeichen und + / ( ) - verwenden
-          - name: email
-            label: E-Mail (optional)
-            type: string
       - name: hours
         label: Öffnungszeiten
         description: Kein Eintrag bedeutet geschlossen. Bei einer Mittagspause zwei Einträge anlegen.
@@ -100,9 +78,6 @@ content:
             label: Vorname
             type: string
             required: true
-          - name: role
-            label: Aufgabe (optional)
-            type: string
       - name: services
         label: Leistungen
         type: object
@@ -114,6 +89,10 @@ content:
             label: Bezeichnung
             type: string
             required: true
+      - name: snow
+        label: Schneeflocken im Winter
+        description: Eingeschaltet schneit es jedes Jahr vom 1. Dezember bis 6. Januar.
+        type: boolean
 
 components:
   timeRange:
