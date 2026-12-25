@@ -8,41 +8,6 @@
     "email": "friseursalon.hanke.olga+webseite@gmail.com",
     "vatId": ""
   },
-  "hours": {
-    "monday": [
-      {
-        "from": "08:00",
-        "to": "18:00"
-      }
-    ],
-    "tuesday": [
-      {
-        "from": "08:00",
-        "to": "18:00"
-      }
-    ],
-    "wednesday": [
-      {
-        "from": "08:00",
-        "to": "18:00"
-      }
-    ],
-    "thursday": [
-      {
-        "from": "08:00",
-        "to": "18:00"
-      }
-    ],
-    "friday": [
-      {
-        "from": "08:00",
-        "to": "18:00"
-      }
-    ],
-    "saturday": [],
-    "sunday": []
-  },
-  "specialHours": [],
   "team": [
     {
       "name": "Olga",
@@ -77,5 +42,63 @@
     }
   ],
   "theme": "winter",
-  "font": "classic"
+  "font": "classic",
+  "hours": {
+    "monday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "tuesday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "wednesday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "thursday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "friday": [
+      {
+        "from": "08:00",
+        "to": "18:00"
+      }
+    ],
+    "saturday": [],
+    "sunday": []
+  },
+  "specialHours": [
+    {
+      "label": "Weihnachten",
+      "firstDay": "2026-12-24",
+      "lastDay": "",
+      "hours": [
+        {
+          "from": "8",
+          "to": "12"
+        }
+      ]
+    },
+    {
+      "label": "Silvester",
+      "firstDay": "2026-12-25",
+      "lastDay": "",
+      "hours": [
+        {
+          "from": "8",
+          "to": "12"
+        }
+      ]
+    }
+  ]
 }
