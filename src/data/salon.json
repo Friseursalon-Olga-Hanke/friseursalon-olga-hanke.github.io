@@ -111,6 +111,13 @@
       "firstDay": "2026-12-26",
       "lastDay": "",
       "hours": []
+    },
+    {
+      "label": "Neujahr",
+      "firstDay": "2027-01-01",
+      "lastDay": "",
+      "showFrom": "",
+      "hours": []
     }
   ]
 }
