@@ -14,26 +14,6 @@
       "role": "Inhaberin"
     }
   ],
-  "services": [
-    {
-      "name": "Waschen, Schneiden, Föhnen"
-    },
-    {
-      "name": "Färben und Tönen"
-    },
-    {
-      "name": "Strähnen"
-    },
-    {
-      "name": "Dauerwellen"
-    },
-    {
-      "name": "Hochsteckfrisuren"
-    },
-    {
-      "name": "Haarpflege"
-    }
-  ],
   "news": [
     {
       "title": "Frohes Fest! 🎉",
@@ -119,5 +99,28 @@
     }
   ],
   "theme": "spring",
-  "font": "classic"
+  "font": "classic",
+  "services": [
+    {
+      "name": "Waschen, Schneiden, Föhnen"
+    },
+    {
+      "name": "Färben und Tönen"
+    },
+    {
+      "name": "Strähnen"
+    },
+    {
+      "name": "Dauerwellen"
+    },
+    {
+      "name": "Hochsteckfrisuren"
+    },
+    {
+      "name": "Haarpflege"
+    },
+    {
+      "name": "Damen, Herren, Kinder"
+    }
+  ]
 }
