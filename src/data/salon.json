@@ -41,8 +41,6 @@
       "showUntil": "2027-01-06"
     }
   ],
-  "theme": "winter",
-  "font": "classic",
   "hours": {
     "monday": [
       {
@@ -119,5 +117,7 @@
       "showFrom": "",
       "hours": []
     }
-  ]
+  ],
+  "theme": "spring",
+  "font": "classic"
 }
