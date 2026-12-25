@@ -1,4 +1,5 @@
 ---
+import Scissors from '../assets/logo.svg';
 import { salon } from '../data/salon';
 
 const { services } = salon;
@@ -6,7 +7,12 @@ const { services } = salon;
 
 {
   services.length > 0 && (
-    <section id="leistungen">
+    <section id="leistungen" class="relative overflow-x-clip">
+      {/* Placed right next to the longest entries of the list, cut off where the screen ends */}
+      <Scissors
+        class="text-primary absolute top-3/5 left-64 -z-10 h-56 w-auto -translate-y-1/2 opacity-15 max-[22rem]:hidden sm:left-80 sm:h-80 md:left-[calc(50%+11.5rem)] lg:top-1/2 lg:h-[30rem]"
+        aria-hidden="true"
+      />
       <div class="mx-auto max-w-7xl px-6 pt-20 sm:px-10 lg:px-16 lg:pt-28">
         <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Leistungen</h2>
         <ul class="marker:text-primary mt-8 list-disc gap-14 space-y-2 text-lg md:columns-2">

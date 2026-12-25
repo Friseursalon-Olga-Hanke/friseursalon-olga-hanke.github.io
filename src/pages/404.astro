@@ -1,0 +1,16 @@
+---
+// GitHub Pages serves this page for every unknown address
+import Scissors from '../assets/logo.svg';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Seite nicht gefunden – Friseursalon Olga Hanke">
+  <main class="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-6 py-16 text-center sm:px-10 lg:px-16">
+    <Scissors class="text-primary h-44 w-auto sm:h-64" aria-hidden="true" />
+    <h1 class="mt-10 text-3xl font-semibold tracking-tight text-balance sm:text-5xl">
+      Hier wurde wohl etwas zu viel abgeschnitten
+    </h1>
+    <p class="mt-6 max-w-xl text-lg leading-relaxed">Diese Seite gibt es nicht oder nicht mehr.</p>
+    <a href="/" class="btn btn-primary mt-8">Zur Startseite</a>
+  </main>
+</Layout>
