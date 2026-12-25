@@ -10,7 +10,10 @@ const { title } = Astro.props;
 
 <Layout title={`${title} – Friseursalon Olga Hanke`}>
   <main class="mx-auto w-full max-w-7xl px-6 py-16 sm:px-10 lg:px-16 lg:py-24">
-    <a href="/" class="link link-primary link-hover">← Zur Startseite</a>
+    <a href="/" class="link link-primary link-hover inline-flex items-center gap-0.5">
+      <svg viewBox="0 0 24 24" class="-ml-1.5 size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+      Zur Startseite
+    </a>
     <h1 class="mt-8 text-3xl font-semibold tracking-tight sm:text-5xl">{title}</h1>
     <div class="legal mt-10 max-w-3xl leading-relaxed">
       <slot />
