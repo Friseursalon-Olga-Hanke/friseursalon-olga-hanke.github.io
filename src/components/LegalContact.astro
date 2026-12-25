@@ -2,6 +2,9 @@
 import { salon } from '../data/salon';
 
 const { owner, street, postalCode, city, phone, email } = salon.contact;
+
+// The "+webseite" part only triggers the automatic reply in Gmail. Both forms reach the same inbox.
+const shownEmail = email?.replace(/\+[^@]*/, '');
 ---
 
 <address class="not-italic">
@@ -14,7 +17,7 @@ const { owner, street, postalCode, city, phone, email } = salon.contact;
   Telefon: <a href={`tel:${phone.replace(/[^\d+]/g, '')}`}>{phone}</a><br />
   E-Mail: {
     email ? (
-      <a href={`mailto:${email}`}>{email}</a>
+      <a href={`mailto:${email}`}>{shownEmail}</a>
     ) : (
       <mark class="bg-warning text-warning-content px-1">[E-Mail-Adresse fehlt noch]</mark>
     )
