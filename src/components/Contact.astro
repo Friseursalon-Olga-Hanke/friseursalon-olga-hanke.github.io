@@ -1,5 +1,5 @@
 ---
-import { salon, today, type TimeRange } from '../data/salon';
+import { salon, specialHours, type TimeRange } from '../data/salon';
 
 const { contact, hours } = salon;
 
@@ -12,11 +12,6 @@ const days = [
   { name: 'Samstag', ranges: hours.saturday },
   { name: 'Sonntag', ranges: hours.sunday },
 ];
-
-const specialHours = salon.specialHours
-  .filter(({ showFrom }) => !showFrom || showFrom <= today)
-  .filter(({ firstDay, lastDay }) => (lastDay ?? firstDay) >= today)
-  .sort((a, b) => a.firstDay.localeCompare(b.firstDay));
 
 const dateFormat = new Intl.DateTimeFormat('de-DE', {
   day: '2-digit',

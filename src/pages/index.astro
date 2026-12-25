@@ -4,11 +4,16 @@ import Hero from '../components/Hero.astro';
 import News from '../components/News.astro';
 import Services from '../components/Services.astro';
 import Snow from '../components/Snow.astro';
+import StructuredData from '../components/StructuredData.astro';
 import Team from '../components/Team.astro';
+import { salon } from '../data/salon';
 import Layout from '../layouts/Layout.astro';
+
+const description = `Friseursalon Olga Hanke in ${salon.contact.city}: Leistungen, Öffnungszeiten, Adresse und Telefon. Termine telefonisch oder direkt im Salon, gern auch spontan.`;
 ---
 
-<Layout title="Friseursalon Olga Hanke">
+<Layout title="Friseursalon Olga Hanke" description={description}>
+  <StructuredData />
   <Snow />
   <main>
     <Hero />

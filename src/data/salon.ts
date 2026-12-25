@@ -108,3 +108,9 @@ export const salon = result.data;
 // Dated entries are filtered at build time, so they only disappear with the next build.
 // The build server runs in UTC, hence the explicit time zone.
 export const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+
+// Current and upcoming special hours, the next one first
+export const specialHours = salon.specialHours
+  .filter(({ showFrom }) => !showFrom || showFrom <= today)
+  .filter(({ firstDay, lastDay }) => (lastDay ?? firstDay) >= today)
+  .sort((a, b) => a.firstDay.localeCompare(b.firstDay));
