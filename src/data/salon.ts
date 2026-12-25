@@ -8,6 +8,14 @@ import team from './team.json';
 
 // Invalid data throws here, which fails the build and keeps the last good version live.
 
+// Everything that depends on the date is decided at build time, so it only changes with the next
+// build (see nightly.yml). The build server runs in UTC, hence the explicit time zone.
+export const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
+
+// Meteorological seasons, they start on the first of March, June, September and December
+const seasons = ['winter', 'spring', 'summer', 'autumn'] as const;
+const currentSeason = seasons[Math.floor((Number(today.slice(5, 7)) % 12) / 3)];
+
 // Accepts 8, 8:30, 8.30 and 08:30, and turns all of them into the form 08:30
 const time = z
   .string()
@@ -89,7 +97,9 @@ const schema = z.strictObject({
     .array(z.strictObject({ name: z.string().trim().min(1) }))
     .nullish()
     .transform((entries) => entries ?? []),
-  theme: z.enum(['winter', 'spring', 'summer', 'autumn', 'original']),
+  theme: z
+    .enum(['auto', ...seasons, 'original'])
+    .transform((theme) => (theme === 'auto' ? currentSeason : theme)),
   font: z.enum(['modern', 'classic', 'playful', 'original']),
 });
 
@@ -104,10 +114,6 @@ if (!result.success) {
 }
 
 export const salon = result.data;
-
-// Dated entries are filtered at build time, so they only disappear with the next build.
-// The build server runs in UTC, hence the explicit time zone.
-export const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
 
 // Current and upcoming special hours, the next one first
 export const specialHours = salon.specialHours

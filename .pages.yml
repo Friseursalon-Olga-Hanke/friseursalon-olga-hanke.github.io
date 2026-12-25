@@ -117,12 +117,13 @@ content:
     fields:
       - name: theme
         label: Farben
-        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. Dazu passend fliegen Schneeflocken, Teeblätter, Bienen oder Herbstblätter über die Startseite. „Original“ sind die Farben des bisherigen Logos, ohne Effekt. [Vorschau ansehen](https://friseursalon-olga-hanke.github.io/vorschau/)
+        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. Dazu passend fliegen Schneeflocken, Teeblätter, Bienen oder Herbstblätter über die Startseite. „Original“ sind die Farben des bisherigen Logos, ohne Effekt. „Automatisch“ wechselt am 1. März, 1. Juni, 1. September und 1. Dezember. [Vorschau ansehen](https://friseursalon-olga-hanke.github.io/vorschau/)
         type: select
         required: true
         default: winter
         options:
           values:
+            - { value: auto, label: 🗓️ Automatisch nach Jahreszeit }
             - { value: winter, label: ❄️ Winter }
             - { value: spring, label: 🌷 Frühling }
             - { value: summer, label: ☀️ Sommer }

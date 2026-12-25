@@ -1,8 +1,8 @@
 name: Nightly rebuild
 
-# Removes expired news and special hours. This is a separate file because GitHub disables scheduled
-# workflows after 60 days without repository activity. In deploy.yml that would also stop the
-# deployment of new CMS changes.
+# Removes expired news and special hours, and changes the theme with the season. This is a separate
+# file because GitHub disables scheduled workflows after 60 days without repository activity. In
+# deploy.yml that would also stop the deployment of new CMS changes.
 on:
   schedule:
     - cron: "17 0 * * *"
