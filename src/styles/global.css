@@ -1,22 +1,22 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
 @import "@fontsource-variable/fraunces";
+@import "@fontsource/proza-libre/700.css";
+@import "./themes.css";
+
 @plugin "daisyui" {
-    themes: abyss --default;
+  themes: false;
 }
-
-/* Muted gold instead of the neon green that abyss ships with */
-@plugin "daisyui/theme" {
-  name: "abyss";
-  default: true;
-  --color-primary: oklch(84% 0.07 70);
-  --color-primary-content: oklch(20% 0.08 209);
-}
-
 
 @theme {
   --font-sans: "Figtree Variable", sans-serif;
   --font-display: "Fraunces Variable", serif;
+}
+
+/* "font" in salon.json. Proza Libre is the closest open font to the lettering of the old logo,
+   which looks like ITC Eras Bold. Eras needs a paid web font license. */
+[data-font="original"] {
+  --font-display: "Proza Libre", sans-serif;
 }
 
 @layer base {

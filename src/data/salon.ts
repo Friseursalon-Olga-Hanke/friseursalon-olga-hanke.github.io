@@ -75,9 +75,12 @@ const schema = z.strictObject({
     .array(z.strictObject({ name: z.string().trim().min(1) }))
     .nullish()
     .transform((entries) => entries ?? []),
+  theme: z.enum(['winter', 'spring', 'summer', 'autumn', 'original']),
+  font: z.enum(['original', 'modern']),
   snow: z.boolean(),
 });
 
+export type Theme = z.infer<typeof schema>['theme'];
 export type TimeRange = z.infer<typeof timeRange>;
 
 const result = schema.safeParse(raw);

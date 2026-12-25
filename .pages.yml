@@ -86,6 +86,29 @@ content:
             label: Bezeichnung
             type: string
             required: true
+      - name: theme
+        label: Farben
+        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. „Original“ sind die Farben des bisherigen Logos.
+        type: select
+        required: true
+        default: winter
+        options:
+          values:
+            - { value: winter, label: Winter }
+            - { value: spring, label: Frühling }
+            - { value: summer, label: Sommer }
+            - { value: autumn, label: Herbst }
+            - { value: original, label: Original }
+      - name: font
+        label: Schriftart der Überschriften
+        description: „Original“ ähnelt der Schrift des bisherigen Logos.
+        type: select
+        required: true
+        default: modern
+        options:
+          values:
+            - { value: original, label: Original }
+            - { value: modern, label: Modern }
       - name: snow
         label: Schneeflocken
         type: boolean

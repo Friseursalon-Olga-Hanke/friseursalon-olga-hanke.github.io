@@ -1,0 +1,178 @@
+/* One theme per value of "theme" in salon.json. "secondary" colours the left hair strand of the
+   logo and the snow, "primary" the right strand. The favicon repeats base-200, secondary and
+   primary in src/pages/favicon.svg.ts, so change them in both places. */
+
+/* Dark teal and gold */
+@plugin "daisyui/theme" {
+  name: "salon-winter";
+  default: true;
+  color-scheme: dark;
+  --color-base-100: oklch(20% 0.08 209);
+  --color-base-200: oklch(15% 0.08 209);
+  --color-base-300: oklch(10% 0.08 209);
+  --color-base-content: oklch(90% 0.076 70.7);
+  --color-primary: oklch(84% 0.07 70);
+  --color-primary-content: oklch(20% 0.08 209);
+  --color-secondary: #ffffff;
+  --color-secondary-content: oklch(20% 0.08 209);
+  --color-accent: oklch(90% 0.076 70.7);
+  --color-accent-content: oklch(15% 0.08 209);
+  --color-neutral: oklch(90% 0.076 70.7);
+  --color-neutral-content: oklch(15% 0.08 209);
+  --color-info: oklch(74% 0.16 233);
+  --color-info-content: oklch(29% 0.07 243);
+  --color-success: oklch(79% 0.21 152);
+  --color-success-content: oklch(26% 0.07 153);
+  --color-warning: oklch(85% 0.17 85);
+  --color-warning-content: oklch(30% 0.07 85);
+  --color-error: oklch(65% 0.2 24);
+  --color-error-content: oklch(20% 0.06 24);
+  --radius-selector: 2rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Fresh green and cherry blossom */
+@plugin "daisyui/theme" {
+  name: "salon-spring";
+  default: false;
+  color-scheme: light;
+  --color-base-100: #ffffff;
+  --color-base-200: #edf5e8;
+  --color-base-300: #d9e8d1;
+  --color-base-content: #22352a;
+  --color-primary: #a62f67;
+  --color-primary-content: #ffffff;
+  --color-secondary: #5f9e6e;
+  --color-secondary-content: #ffffff;
+  --color-accent: #22352a;
+  --color-accent-content: #edf5e8;
+  --color-neutral: #22352a;
+  --color-neutral-content: #edf5e8;
+  --color-info: oklch(74% 0.16 233);
+  --color-info-content: oklch(29% 0.07 243);
+  --color-success: oklch(79% 0.21 152);
+  --color-success-content: oklch(26% 0.07 153);
+  --color-warning: oklch(85% 0.17 85);
+  --color-warning-content: oklch(30% 0.07 85);
+  --color-error: oklch(65% 0.2 24);
+  --color-error-content: oklch(20% 0.06 24);
+  --radius-selector: 2rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Sand, sun and sea */
+@plugin "daisyui/theme" {
+  name: "salon-summer";
+  default: false;
+  color-scheme: light;
+  --color-base-100: #fffdf7;
+  --color-base-200: #fff3d9;
+  --color-base-300: #f6e3b8;
+  --color-base-content: #1f3440;
+  --color-primary: #00677a;
+  --color-primary-content: #ffffff;
+  --color-secondary: #f0a028;
+  --color-secondary-content: #1f3440;
+  --color-accent: #1f3440;
+  --color-accent-content: #fff3d9;
+  --color-neutral: #1f3440;
+  --color-neutral-content: #fff3d9;
+  --color-info: oklch(74% 0.16 233);
+  --color-info-content: oklch(29% 0.07 243);
+  --color-success: oklch(79% 0.21 152);
+  --color-success-content: oklch(26% 0.07 153);
+  --color-warning: oklch(85% 0.17 85);
+  --color-warning-content: oklch(30% 0.07 85);
+  --color-error: oklch(65% 0.2 24);
+  --color-error-content: oklch(20% 0.06 24);
+  --radius-selector: 2rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Chestnut and pumpkin */
+@plugin "daisyui/theme" {
+  name: "salon-autumn";
+  default: false;
+  color-scheme: dark;
+  --color-base-100: #3b2218;
+  --color-base-200: #29160f;
+  --color-base-300: #1a0d08;
+  --color-base-content: #f5e3d0;
+  --color-primary: #f09a4a;
+  --color-primary-content: #29160f;
+  --color-secondary: #f5e3d0;
+  --color-secondary-content: #29160f;
+  --color-accent: #f5e3d0;
+  --color-accent-content: #29160f;
+  --color-neutral: #f5e3d0;
+  --color-neutral-content: #29160f;
+  --color-info: oklch(74% 0.16 233);
+  --color-info-content: oklch(29% 0.07 243);
+  --color-success: oklch(79% 0.21 152);
+  --color-success-content: oklch(26% 0.07 153);
+  --color-warning: oklch(85% 0.17 85);
+  --color-warning-content: oklch(30% 0.07 85);
+  --color-error: oklch(65% 0.2 24);
+  --color-error-content: oklch(20% 0.06 24);
+  --radius-selector: 2rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}
+
+/* Grey, red and white of the old logo */
+@plugin "daisyui/theme" {
+  name: "salon-original";
+  default: false;
+  color-scheme: light;
+  --color-base-100: #dcddde;
+  --color-base-200: #cfd0d1;
+  --color-base-300: #b9babb;
+  --color-base-content: #222222;
+  --color-primary: #af1714;
+  --color-primary-content: #ffffff;
+  --color-secondary: #ffffff;
+  --color-secondary-content: #222222;
+  --color-accent: #222222;
+  --color-accent-content: #cfd0d1;
+  --color-neutral: #222222;
+  --color-neutral-content: #cfd0d1;
+  --color-info: oklch(74% 0.16 233);
+  --color-info-content: oklch(29% 0.07 243);
+  --color-success: oklch(79% 0.21 152);
+  --color-success-content: oklch(26% 0.07 153);
+  --color-warning: oklch(85% 0.17 85);
+  --color-warning-content: oklch(30% 0.07 85);
+  --color-error: oklch(65% 0.2 24);
+  --color-error-content: oklch(20% 0.06 24);
+  --radius-selector: 2rem;
+  --radius-field: 0.25rem;
+  --radius-box: 0.5rem;
+  --size-selector: 0.25rem;
+  --size-field: 0.25rem;
+  --border: 1px;
+  --depth: 1;
+  --noise: 0;
+}

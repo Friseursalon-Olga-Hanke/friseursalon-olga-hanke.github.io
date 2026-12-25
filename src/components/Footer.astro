@@ -1,5 +1,6 @@
 ---
 import { execFileSync } from 'node:child_process';
+import Strands from '../assets/strands.svg';
 
 // Date of the last commit, because every CMS save is one. The build date would change with
 // every nightly build.
@@ -14,8 +15,11 @@ const lastUpdated = new Intl.DateTimeFormat('de-DE', {
 
 <footer class="mt-auto">
   <div class="mx-auto max-w-7xl px-6 pb-10 sm:px-10 lg:px-16">
-    <div class="border-base-content/15 flex flex-wrap justify-between gap-x-8 gap-y-3 border-t pt-6">
-      <a href="/" class="link link-hover">Friseursalon Olga Hanke</a>
+    <div class="border-base-content/15 flex flex-wrap items-center justify-between gap-x-8 gap-y-5 border-t pt-6">
+      <a href="/" class="font-display flex items-center gap-4 leading-tight font-semibold">
+        <Strands class="h-14 w-auto" aria-hidden="true" />
+        <span><span class="text-primary text-xl">Friseursalon</span><br />Olga Hanke</span>
+      </a>
       <p class="opacity-70">Zuletzt aktualisiert: {lastUpdated}</p>
       <nav class="flex gap-6" aria-label="Rechtliches">
         <a href="/impressum/" class="link link-hover">Impressum</a>

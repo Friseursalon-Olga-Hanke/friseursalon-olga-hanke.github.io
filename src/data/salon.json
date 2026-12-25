@@ -84,5 +84,7 @@
       "name": "Haarpflege"
     }
   ],
+  "theme": "winter",
+  "font": "modern",
   "snow": true
 }
