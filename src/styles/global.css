@@ -1,9 +1,7 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
-@import "@fontsource-variable/fraunces";
-@import "@fontsource-variable/merienda";
-@import "@fontsource-variable/dancing-script";
 @import "@fontsource/proza-libre/700.css";
+@import "./brand-fonts.css";
 @import "./themes.css";
 
 @plugin "daisyui" {
