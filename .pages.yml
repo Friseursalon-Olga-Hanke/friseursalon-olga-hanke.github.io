@@ -69,6 +69,10 @@ content:
             label: Letzter Tag (leer lassen bei nur einem Tag)
             type: date
             default: ''
+          - name: showFrom
+            label: Auf der Website anzeigen ab (leer lassen für sofort)
+            type: date
+            default: ''
           - name: hours
             label: Zeiten (kein Eintrag bedeutet geschlossen)
             component: timeRange

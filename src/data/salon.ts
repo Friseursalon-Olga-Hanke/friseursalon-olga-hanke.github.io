@@ -62,11 +62,16 @@ const schema = z.strictObject({
           label: z.string().trim().min(1),
           firstDay: z.iso.date(),
           lastDay: optional(z.iso.date()),
+          showFrom: optional(z.iso.date()),
           hours: timeRanges,
         })
         .refine(
           ({ firstDay, lastDay }) => !lastDay || firstDay <= lastDay,
           '"lastDay" must not be before "firstDay"',
+        )
+        .refine(
+          ({ firstDay, lastDay, showFrom }) => !showFrom || showFrom <= (lastDay ?? firstDay),
+          '"showFrom" must not be after the last day',
         ),
     )
     .nullish()
