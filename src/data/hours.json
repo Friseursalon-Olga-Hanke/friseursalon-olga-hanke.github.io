@@ -29,9 +29,7 @@
         "from": "08:00",
         "to": "18:00"
       }
-    ],
-    "saturday": [],
-    "sunday": []
+    ]
   },
   "specialHours": [
     {
@@ -59,21 +57,13 @@
     {
       "label": "Feiertag",
       "firstDay": "2026-12-25",
-      "lastDay": "",
-      "hours": []
-    },
-    {
-      "label": "Feiertag",
-      "firstDay": "2026-12-26",
-      "lastDay": "",
-      "hours": []
+      "lastDay": ""
     },
     {
       "label": "Neujahr",
       "firstDay": "2027-01-01",
       "lastDay": "",
-      "showFrom": "",
-      "hours": []
+      "showFrom": ""
     }
   ]
 }
