@@ -76,8 +76,7 @@ const schema = z.strictObject({
     .nullish()
     .transform((entries) => entries ?? []),
   theme: z.enum(['winter', 'spring', 'summer', 'autumn', 'original']),
-  font: z.enum(['original', 'modern']),
-  snow: z.boolean(),
+  font: z.enum(['modern', 'classic', 'playful', 'original']),
 });
 
 export type Theme = z.infer<typeof schema>['theme'];

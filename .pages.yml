@@ -1,19 +1,19 @@
 # Pages CMS form for src/data/salon.json. Keep in sync with the schema in src/data/salon.ts.
 # Labels are German because the salon owner edits the content here.
-# "contact" is left out on purpose because it is fixed. Without "merge", saving the form would
-# delete every key that is not listed here.
+# Every menu entry edits a part of the same file. Without "merge", saving one of them would delete
+# all keys of the others, and "contact", which is left out on purpose because it is fixed.
 settings:
   content:
     merge: true
 
 content:
-  - name: salon
-    label: Inhalte der Website
+  - name: news
+    label: Neuigkeiten
     type: file
     path: src/data/salon.json
     fields:
       - name: news
-        label: Neuigkeiten
+        label: false
         description: Neue Einträge einfach unten hinzufügen. Auf der Website steht der neueste immer vorne.
         type: object
         list:
@@ -32,8 +32,14 @@ content:
             label: Anzeigen bis (leer lassen für unbegrenzt)
             type: date
             default: ''
+
+  - name: hours
+    label: Öffnungszeiten
+    type: file
+    path: src/data/salon.json
+    fields:
       - name: hours
-        label: Öffnungszeiten
+        label: Reguläre Zeiten
         description: Kein Eintrag bedeutet geschlossen. Bei einer Mittagspause zwei Einträge anlegen.
         type: object
         fields:
@@ -66,8 +72,14 @@ content:
           - name: hours
             label: Zeiten (kein Eintrag bedeutet geschlossen)
             component: timeRange
+
+  - name: team
+    label: Unser Team
+    type: file
+    path: src/data/salon.json
+    fields:
       - name: team
-        label: Unser Team
+        label: false
         type: object
         list:
           collapsible: false
@@ -76,8 +88,14 @@ content:
             label: Vorname
             type: string
             required: true
+
+  - name: services
+    label: Leistungen
+    type: file
+    path: src/data/salon.json
+    fields:
       - name: services
-        label: Leistungen
+        label: false
         type: object
         list:
           collapsible: false
@@ -86,9 +104,15 @@ content:
             label: Bezeichnung
             type: string
             required: true
+
+  - name: design
+    label: Aussehen
+    type: file
+    path: src/data/salon.json
+    fields:
       - name: theme
         label: Farben
-        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. „Original“ sind die Farben des bisherigen Logos.
+        description: Ändert Hintergrund, Schriftfarbe und Haarsträhnen-Logo. Bei „Winter“ schneit es. „Original“ sind die Farben des bisherigen Logos.
         type: select
         required: true
         default: winter
@@ -100,18 +124,17 @@ content:
             - { value: autumn, label: Herbst }
             - { value: original, label: Original }
       - name: font
-        label: Schriftart der Überschriften
-        description: „Original“ ähnelt der Schrift des bisherigen Logos.
+        label: Schriftart
+        description: Ändert die Schrift des Salonnamens. „Original“ ähnelt dem bisherigen Logo und gilt auch für die Überschriften.
         type: select
         required: true
         default: modern
         options:
           values:
-            - { value: original, label: Original }
             - { value: modern, label: Modern }
-      - name: snow
-        label: Schneeflocken
-        type: boolean
+            - { value: classic, label: Klassisch }
+            - { value: playful, label: Verspielt }
+            - { value: original, label: Original }
 
 components:
   timeRange:

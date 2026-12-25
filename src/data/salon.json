@@ -85,6 +85,5 @@
     }
   ],
   "theme": "spring",
-  "font": "modern",
-  "snow": true
+  "font": "classic"
 }

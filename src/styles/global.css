@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "@fontsource-variable/figtree";
 @import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/merienda";
+@import "@fontsource-variable/dancing-script";
 @import "@fontsource/proza-libre/700.css";
 @import "./themes.css";
 
@@ -10,16 +12,43 @@
 
 @theme {
   --font-sans: "Figtree Variable", sans-serif;
-  --font-display: "Fraunces Variable", serif;
+  /* Headings */
+  --font-display: var(--font-sans);
+  /* Only the salon name in the hero and the footer */
+  --font-brand: "Fraunces Variable", serif;
 }
 
-/* "font" in salon.json. Proza Libre is the closest open font to the lettering of the old logo,
+/* One block per value of "font" in salon.json, "modern" is the default above. The browser only
+   downloads the fonts that the page uses. */
+[data-font="classic"] {
+  --font-brand: "Merienda Variable", cursive;
+}
+
+[data-font="playful"] {
+  --font-brand: "Dancing Script Variable", cursive;
+
+  /* Tighter letter spacing would break the joins between the letters of this script. Its
+     lowercase letters are small, so scale them up to match the other fonts. */
+  .font-brand {
+    letter-spacing: normal;
+    font-size-adjust: 0.42;
+  }
+}
+
+/* Proza Libre is the closest open font to the lettering of the old logo,
    which looks like ITC Eras Bold. Eras needs a paid web font license. */
 [data-font="original"] {
   --font-display: "Proza Libre", sans-serif;
+  --font-brand: "Proza Libre", sans-serif;
 }
 
 @layer base {
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
   h1,
   h2,
   h3 {

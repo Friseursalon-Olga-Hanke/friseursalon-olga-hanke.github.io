@@ -1,6 +1,6 @@
 /* One theme per value of "theme" in salon.json. "secondary" colours the left hair strand of the
-   logo and the snow, "primary" the right strand. The favicon repeats base-200, secondary and
-   primary in src/pages/favicon.svg.ts, so change them in both places. */
+   logo, "primary" the right one. The favicon repeats base-200, secondary and primary in
+   src/pages/favicon.svg.ts, so change them in both places. */
 
 /* Dark teal and gold */
 @plugin "daisyui/theme" {

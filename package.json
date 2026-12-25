@@ -12,8 +12,10 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/dancing-script": "^5.3.1",
     "@fontsource-variable/figtree": "^5.3.1",
     "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/merienda": "^5.3.1",
     "@fontsource/proza-libre": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.2",

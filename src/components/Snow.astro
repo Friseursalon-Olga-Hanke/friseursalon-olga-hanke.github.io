@@ -21,7 +21,7 @@ const flakes = Array.from({ length: 108 }, (_, i) => {
 ---
 
 {
-  salon.snow && (
+  salon.theme === 'winter' && (
     <div class="snow" aria-hidden="true">
       {flakes.map((style) => <span style={style} />)}
     </div>
@@ -47,7 +47,7 @@ const flakes = Array.from({ length: 108 }, (_, i) => {
     width: var(--size);
     height: var(--size);
     border-radius: 50%;
-    background: var(--color-secondary);
+    background: white;
     opacity: var(--opacity);
     animation:
       fall var(--fall-duration) linear var(--delay) infinite,
