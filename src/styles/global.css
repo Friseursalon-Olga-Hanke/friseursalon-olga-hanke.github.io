@@ -1,0 +1,28 @@
+@import "tailwindcss";
+@import "@fontsource-variable/figtree";
+@import "@fontsource-variable/fraunces";
+@plugin "daisyui" {
+    themes: abyss --default;
+}
+
+/* Muted gold instead of the neon green that abyss ships with */
+@plugin "daisyui/theme" {
+  name: "abyss";
+  default: true;
+  --color-primary: oklch(84% 0.07 70);
+  --color-primary-content: oklch(20% 0.08 209);
+}
+
+
+@theme {
+  --font-sans: "Figtree Variable", sans-serif;
+  --font-display: "Fraunces Variable", serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+  }
+}

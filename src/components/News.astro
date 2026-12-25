@@ -1,0 +1,81 @@
+---
+import { salon, today } from '../data/salon';
+
+const news = salon.news.filter(({ showUntil }) => !showUntil || showUntil >= today);
+const isCarousel = news.length > 1;
+
+// The tabindex makes the carousel scrollable with the arrow keys.
+const scrollRegion = isCarousel
+  ? ({ tabindex: 0, role: 'region', 'aria-label': 'Neuigkeiten, seitlich scrollbar' } as const)
+  : {};
+---
+
+{
+  news.length > 0 && (
+    <section id="neuigkeiten" class="pt-20 lg:pt-28">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 sm:px-10 lg:px-16">
+        <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Neuigkeiten</h2>
+        {/* Stays hidden without JS and when all cards fit next to each other */}
+        {isCarousel && (
+          <div id="news-arrows" class="flex gap-2" hidden>
+            <button type="button" class="btn btn-circle btn-outline btn-primary" aria-label="Vorherige Meldung">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+            </button>
+            <button type="button" class="btn btn-circle btn-outline btn-primary" aria-label="Nächste Meldung">
+              <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+            </button>
+          </div>
+        )}
+      </div>
+      {/* Spans the full page width so cards are cut off by the screen edge, not in mid-page.
+          --edge keeps the first card aligned with the max-w-7xl content above. */}
+      <div
+        id="news-track"
+        class="mt-8 flex snap-x snap-mandatory scroll-px-(--edge) gap-6 overflow-x-auto px-(--edge) [--edge:1.5rem] [scrollbar-width:none] sm:[--edge:2.5rem] lg:[--edge:max(4rem,calc((100%-80rem)/2+4rem))] [&::-webkit-scrollbar]:hidden"
+        {...scrollRegion}
+      >
+        {news.map(({ title, text }) => (
+          <article
+            class:list={[
+              'card card-border border-primary/25 bg-base-100',
+              isCarousel ? 'w-[85%] shrink-0 snap-start md:w-2/5' : 'max-w-2xl',
+            ]}
+          >
+            <div class="card-body sm:p-8">
+              <h3 class="card-title text-xl">{title}</h3>
+              <p class="text-lg leading-relaxed whitespace-pre-line">{text}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      {isCarousel && (
+        <script>
+          const track = document.querySelector<HTMLElement>('#news-track')!;
+          const arrows = document.querySelector<HTMLElement>('#news-arrows')!;
+          const [previous, next] = arrows.querySelectorAll('button');
+          const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+          const update = () => {
+            const max = track.scrollWidth - track.clientWidth;
+            arrows.hidden = max <= 1;
+            previous.disabled = track.scrollLeft <= 1;
+            next.disabled = track.scrollLeft >= max - 1;
+          };
+
+          const move = (direction: 1 | -1) => {
+            const [first, second] = track.children as HTMLCollectionOf<HTMLElement>;
+            track.scrollBy({
+              left: direction * (second.offsetLeft - first.offsetLeft),
+              behavior: reducedMotion.matches ? 'auto' : 'smooth',
+            });
+          };
+
+          previous.addEventListener('click', () => move(-1));
+          next.addEventListener('click', () => move(1));
+          track.addEventListener('scroll', update, { passive: true });
+          new ResizeObserver(update).observe(track);
+        </script>
+      )}
+    </section>
+  )
+}

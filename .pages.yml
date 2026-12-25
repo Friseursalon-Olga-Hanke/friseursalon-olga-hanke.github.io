@@ -1,0 +1,135 @@
+# Pages CMS form for src/data/salon.json. Keep in sync with the schema in src/data/salon.ts.
+# Labels are German because the salon owner edits the content here.
+content:
+  - name: salon
+    label: Inhalte der Website
+    type: file
+    path: src/data/salon.json
+    fields:
+      - name: news
+        label: Neuigkeiten
+        type: object
+        list:
+          collapsible:
+            summary: '{title}'
+        fields:
+          - name: title
+            label: Überschrift
+            type: string
+            required: true
+          - name: text
+            label: Text
+            type: text
+            required: true
+          - name: showUntil
+            label: Anzeigen bis (leer lassen für unbegrenzt)
+            type: date
+            default: ''
+      - name: contact
+        label: Kontakt
+        type: object
+        fields:
+          - name: street
+            label: Straße und Hausnummer
+            type: string
+            required: true
+          - name: postalCode
+            label: Postleitzahl
+            type: string
+            required: true
+            pattern:
+              regex: '^\d{5}$'
+              message: Bitte 5 Ziffern eingeben
+          - name: city
+            label: Ort
+            type: string
+            required: true
+          - name: phone
+            label: Telefon
+            type: string
+            required: true
+            pattern:
+              regex: '^\+?[\d\s/()-]{5,}$'
+              message: Bitte nur Ziffern, Leerzeichen und + / ( ) - verwenden
+          - name: email
+            label: E-Mail (optional)
+            type: string
+      - name: hours
+        label: Öffnungszeiten
+        description: Kein Eintrag bedeutet geschlossen. Bei einer Mittagspause zwei Einträge anlegen.
+        type: object
+        fields:
+          - { name: monday, label: Montag, component: timeRange, list: true }
+          - { name: tuesday, label: Dienstag, component: timeRange, list: true }
+          - { name: wednesday, label: Mittwoch, component: timeRange, list: true }
+          - { name: thursday, label: Donnerstag, component: timeRange, list: true }
+          - { name: friday, label: Freitag, component: timeRange, list: true }
+          - { name: saturday, label: Samstag, component: timeRange, list: true }
+          - { name: sunday, label: Sonntag, component: timeRange, list: true }
+      - name: specialHours
+        label: Abweichende Zeiten (Urlaub, Feiertage)
+        type: object
+        list:
+          collapsible:
+            summary: '{label}'
+        fields:
+          - name: label
+            label: Anlass
+            type: string
+            required: true
+          - name: firstDay
+            label: Erster Tag
+            type: date
+            required: true
+          - name: lastDay
+            label: Letzter Tag (leer lassen bei nur einem Tag)
+            type: date
+            default: ''
+          - name: hours
+            label: Zeiten (kein Eintrag bedeutet geschlossen)
+            component: timeRange
+            list: true
+      - name: team
+        label: Unser Team
+        type: object
+        list:
+          collapsible:
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Vorname
+            type: string
+            required: true
+          - name: role
+            label: Aufgabe (optional)
+            type: string
+      - name: services
+        label: Leistungen
+        type: object
+        list:
+          collapsible:
+            summary: '{name}'
+        fields:
+          - name: name
+            label: Bezeichnung
+            type: string
+            required: true
+
+components:
+  timeRange:
+    type: object
+    fields:
+      - name: from
+        label: Von
+        type: string
+        required: true
+        pattern:
+          regex: '^([01]\d|2[0-3]):[0-5]\d$'
+          message: Bitte im Format 09:00 eingeben
+      - name: to
+        label: Bis
+        type: string
+        required: true
+        pattern:
+          regex: '^([01]\d|2[0-3]):[0-5]\d$'
+          message: Bitte im Format 18:00 eingeben

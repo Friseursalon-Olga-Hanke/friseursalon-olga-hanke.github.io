@@ -1,0 +1,89 @@
+import { z } from 'astro/zod';
+import raw from './salon.json';
+
+// Invalid data throws here, which fails the build and keeps the last good version live.
+
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Time must look like 09:00');
+
+const timeRange = z
+  .object({ from: time, to: time })
+  .refine(({ from, to }) => from < to, '"from" must be before "to"');
+
+// An empty list means closed. The CMS may save an empty list as null or drop the key.
+const timeRanges = z
+  .array(timeRange)
+  .nullish()
+  .transform((ranges) => ranges ?? [])
+  .refine(
+    (ranges) => ranges.every((range, i) => i === 0 || ranges[i - 1].to <= range.from),
+    'Time ranges must be in order and must not overlap',
+  );
+
+const optional = <T extends z.ZodType>(schema: T) =>
+  z.preprocess((value) => (value === '' || value === null ? undefined : value), schema.optional());
+
+const schema = z.strictObject({
+  news: z
+    .array(
+      z.strictObject({
+        title: z.string().trim().min(1),
+        text: z.string().trim().min(1),
+        showUntil: optional(z.iso.date()),
+      }),
+    )
+    .nullish()
+    .transform((entries) => entries ?? []),
+  contact: z.strictObject({
+    street: z.string().trim().min(1),
+    postalCode: z.string().regex(/^\d{5}$/, 'Postal code must have 5 digits'),
+    city: z.string().trim().min(1),
+    phone: z.string().regex(/^\+?[\d\s/()-]{5,}$/, 'Phone number contains invalid characters'),
+    email: optional(z.email()),
+  }),
+  hours: z.strictObject({
+    monday: timeRanges,
+    tuesday: timeRanges,
+    wednesday: timeRanges,
+    thursday: timeRanges,
+    friday: timeRanges,
+    saturday: timeRanges,
+    sunday: timeRanges,
+  }),
+  specialHours: z
+    .array(
+      z
+        .strictObject({
+          label: z.string().trim().min(1),
+          firstDay: z.iso.date(),
+          lastDay: optional(z.iso.date()),
+          hours: timeRanges,
+        })
+        .refine(
+          ({ firstDay, lastDay }) => !lastDay || firstDay <= lastDay,
+          '"lastDay" must not be before "firstDay"',
+        ),
+    )
+    .nullish()
+    .transform((entries) => entries ?? []),
+  team: z
+    .array(z.strictObject({ name: z.string().trim().min(1), role: optional(z.string().trim()) }))
+    .nullish()
+    .transform((entries) => entries ?? []),
+  services: z
+    .array(z.strictObject({ name: z.string().trim().min(1) }))
+    .nullish()
+    .transform((entries) => entries ?? []),
+});
+
+export type TimeRange = z.infer<typeof timeRange>;
+
+const result = schema.safeParse(raw);
+if (!result.success) {
+  throw new Error(`Invalid data in src/data/salon.json:\n${z.prettifyError(result.error)}`);
+}
+
+export const salon = result.data;
+
+// Dated entries are filtered at build time, so they only disappear with the next build.
+// The build server runs in UTC, hence the explicit time zone.
+export const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Berlin' }).format(new Date());
