@@ -1,11 +1,7 @@
 ---
 import figtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
-import dancingScript from '@fontsource-variable/dancing-script/files/dancing-script-latin-wght-normal.woff2?url';
-import fraunces from '@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2?url';
-import merienda from '@fontsource-variable/merienda/files/merienda-latin-wght-normal.woff2?url';
-import prozaLibre from '@fontsource/proza-libre/files/proza-libre-latin-700-normal.woff2?url';
 import Footer from '../components/Footer.astro';
-import { salon, type Font } from '../data/salon';
+import { salon } from '../data/salon';
 import '../styles/global.css';
 
 interface Props {
@@ -15,14 +11,6 @@ interface Props {
 }
 
 const { title, description, noindex = false } = Astro.props;
-
-// Same files as in brand-fonts.css
-const brandFonts: Record<Font, string> = {
-  modern: fraunces,
-  classic: merienda,
-  playful: dancingScript,
-  original: prozaLibre,
-};
 ---
 
 <!doctype html>
@@ -30,10 +18,8 @@ const brandFonts: Record<Font, string> = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    {/* Otherwise the browser only finds the fonts after loading the CSS */}
-    {[brandFonts[salon.font], figtree].map((href) => (
-      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
-    ))}
+    {/* Otherwise the browser only finds the text font after loading the CSS */}
+    <link rel="preload" href={figtree} as="font" type="font/woff2" crossorigin />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {/* Proves ownership to Google Search Console, which checks it again from time to time */}
     <meta name="google-site-verification" content="XMM0NQIpeaKxWbUDIwedsJXvhI7ndEcslEBhco_aVn0" />

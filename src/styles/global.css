@@ -13,14 +13,14 @@
   /* Headings */
   --font-display: var(--font-sans);
   /* Only the salon name in the hero and the footer */
-  --font-brand: "Fraunces Variable", serif;
+  --font-brand: "Fraunces Name", serif;
 }
 
 /* "modern" in design.json, followed by one block for each of the other values. The browser only
    downloads the fonts that the page uses. The preview page nests data-font, so every value has to
    be reset here. */
 [data-font] {
-  --font-brand: "Fraunces Variable", serif;
+  --font-brand: "Fraunces Name", serif;
   --brand-tracking: -0.025em;
   --brand-size-adjust: none;
 }
@@ -30,11 +30,11 @@
 }
 
 [data-font="classic"] {
-  --font-brand: "Merienda Variable", cursive;
+  --font-brand: "Merienda Name", cursive;
 }
 
 [data-font="playful"] {
-  --font-brand: "Dancing Script Variable", cursive;
+  --font-brand: "Salon Script", cursive;
   /* Tighter letter spacing would break the joins between the letters of this script. Its
      lowercase letters are small, so scale them up to match the other fonts. */
   --brand-tracking: normal;
@@ -45,7 +45,7 @@
    which looks like ITC Eras Bold. Eras needs a paid web font license. */
 [data-font="original"] {
   --font-display: "Proza Libre", sans-serif;
-  --font-brand: "Proza Libre", sans-serif;
+  --font-brand: "Proza Libre Name", sans-serif;
 }
 
 @layer base {
