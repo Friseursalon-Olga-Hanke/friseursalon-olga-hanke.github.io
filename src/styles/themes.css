@@ -1,4 +1,4 @@
-/* One theme per value of "theme" in salon.json. "secondary" colours the left hair strand of the
+/* One theme per value of "theme" in design.json. "secondary" colours the left hair strand of the
    logo, "primary" the right one. The favicon repeats base-200, secondary and primary in
    src/pages/favicon.svg.ts, so change them in both places. */
 

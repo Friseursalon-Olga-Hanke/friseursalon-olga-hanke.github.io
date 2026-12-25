@@ -1,16 +1,13 @@
-# Pages CMS form for src/data/salon.json. Keep in sync with the schema in src/data/salon.ts.
+# Pages CMS form for the JSON files in src/data. Keep in sync with the schema in src/data/salon.ts.
 # Labels are German because the salon owner edits the content here.
-# Every menu entry edits a part of the same file. Without "merge", saving one of them would delete
-# all keys of the others, and "contact", which is left out on purpose because it is fixed.
-settings:
-  content:
-    merge: true
+# Every menu entry has its own file. With a shared one, the CMS reports a conflict whenever another
+# entry was saved before. contact.json is left out on purpose because it is fixed.
 
 content:
   - name: news
     label: Neuigkeiten
     type: file
-    path: src/data/salon.json
+    path: src/data/news.json
     fields:
       - name: news
         label: false
@@ -36,7 +33,7 @@ content:
   - name: hours
     label: Öffnungszeiten
     type: file
-    path: src/data/salon.json
+    path: src/data/hours.json
     fields:
       - name: hours
         label: Reguläre Zeiten
@@ -80,7 +77,7 @@ content:
   - name: team
     label: Unser Team
     type: file
-    path: src/data/salon.json
+    path: src/data/team.json
     fields:
       - name: team
         label: false
@@ -100,7 +97,7 @@ content:
   - name: services
     label: Leistungen
     type: file
-    path: src/data/salon.json
+    path: src/data/services.json
     fields:
       - name: services
         label: false
@@ -116,7 +113,7 @@ content:
   - name: design
     label: Aussehen
     type: file
-    path: src/data/salon.json
+    path: src/data/design.json
     fields:
       - name: theme
         label: Farben

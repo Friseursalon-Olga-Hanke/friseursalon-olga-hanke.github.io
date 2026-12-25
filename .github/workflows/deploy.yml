@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Installs, builds and uploads the site. Invalid data in salon.json fails here,
+      # Installs, builds and uploads the site. Invalid data in src/data fails here,
       # so the live site stays on the last good version.
       - uses: withastro/action@v6
         with:

@@ -1,0 +1,25 @@
+{
+  "services": [
+    {
+      "name": "Waschen, Schneiden, Föhnen"
+    },
+    {
+      "name": "Färben und Tönen"
+    },
+    {
+      "name": "Strähnen"
+    },
+    {
+      "name": "Dauerwellen"
+    },
+    {
+      "name": "Hochsteckfrisuren"
+    },
+    {
+      "name": "Haarpflege"
+    },
+    {
+      "name": "Damen, Herren, Kinder"
+    }
+  ]
+}

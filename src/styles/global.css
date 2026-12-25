@@ -18,7 +18,7 @@
   --font-brand: "Fraunces Variable", serif;
 }
 
-/* "modern" in salon.json, followed by one block for each of the other values. The browser only
+/* "modern" in design.json, followed by one block for each of the other values. The browser only
    downloads the fonts that the page uses. The preview page nests data-font, so every value has to
    be reset here. */
 [data-font] {

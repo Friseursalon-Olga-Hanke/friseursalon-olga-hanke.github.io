@@ -1,5 +1,10 @@
 import { z } from 'astro/zod';
-import raw from './salon.json';
+import contact from './contact.json';
+import design from './design.json';
+import hours from './hours.json';
+import news from './news.json';
+import services from './services.json';
+import team from './team.json';
 
 // Invalid data throws here, which fails the build and keeps the last good version live.
 
@@ -92,9 +97,10 @@ export type Theme = z.infer<typeof schema>['theme'];
 export type Font = z.infer<typeof schema>['font'];
 export type TimeRange = z.infer<typeof timeRange>;
 
-const result = schema.safeParse(raw);
+// One file per CMS menu entry, so saving one entry never conflicts with another
+const result = schema.safeParse({ ...contact, ...news, ...hours, ...team, ...services, ...design });
 if (!result.success) {
-  throw new Error(`Invalid data in src/data/salon.json:\n${z.prettifyError(result.error)}`);
+  throw new Error(`Invalid data in src/data:\n${z.prettifyError(result.error)}`);
 }
 
 export const salon = result.data;
