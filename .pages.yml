@@ -40,7 +40,7 @@ content:
     fields:
       - name: hours
         label: Reguläre Zeiten
-        description: Kein Eintrag bedeutet geschlossen. Bei einer Mittagspause zwei Einträge anlegen.
+        description: Kein Eintrag bedeutet geschlossen. Bei einer Mittagspause zwei Einträge anlegen. Uhrzeiten wie 8 oder 8:30 eingeben.
         type: object
         fields:
           - { name: monday, label: Montag, component: timeRange }
@@ -151,12 +151,12 @@ components:
         type: string
         required: true
         pattern:
-          regex: '^([01]\d|2[0-3]):[0-5]\d$'
-          message: Bitte im Format 09:00 eingeben
+          regex: '^([01]?\d|2[0-3])([:.][0-5]\d)?$'
+          message: Bitte eine Uhrzeit wie 8 oder 8:30 eingeben
       - name: to
         label: Bis
         type: string
         required: true
         pattern:
-          regex: '^([01]\d|2[0-3]):[0-5]\d$'
-          message: Bitte im Format 18:00 eingeben
+          regex: '^([01]?\d|2[0-3])([:.][0-5]\d)?$'
+          message: Bitte eine Uhrzeit wie 18 oder 18:30 eingeben

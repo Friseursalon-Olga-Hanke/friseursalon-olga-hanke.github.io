@@ -3,7 +3,14 @@ import raw from './salon.json';
 
 // Invalid data throws here, which fails the build and keeps the last good version live.
 
-const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Time must look like 09:00');
+// Accepts 8, 8:30, 8.30 and 08:30, and turns all of them into the form 08:30
+const time = z
+  .string()
+  .regex(/^([01]?\d|2[0-3])([:.][0-5]\d)?$/, 'Time must look like 8 or 8:30')
+  .transform((value) => {
+    const [hours, minutes = '00'] = value.split(/[:.]/);
+    return `${hours.padStart(2, '0')}:${minutes}`;
+  });
 
 const timeRange = z
   .object({ from: time, to: time })
