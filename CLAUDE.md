@@ -15,13 +15,11 @@ bookings or products. Astro, static output, deployed to GitHub Pages.
 - The build validates the data files with a schema (time format, `from` before `to`,
   dates). Invalid data must fail the build, so the live site stays on the last good
   version.
-- Ship no client JS except the small "open now" status script.
+- Ship no client JS except the small script for the arrows of the news carousel.
 - No cookies, no external embeds or requests (Google Fonts, embedded Maps, analytics).
   Anything like that requires updating the privacy page.
 - Impressum and Datenschutz are legally required. Keep them and keep them in sync with
   `contact.json`.
 - The repo is public. Nothing private goes in beyond what the Impressum shows anyway.
-
-
-
-@AGENTS.md
+- The user starts the dev server (`npx astro dev`). Don't start it in the background.
+- Look up Astro features in the docs before using them: https://docs.astro.build
