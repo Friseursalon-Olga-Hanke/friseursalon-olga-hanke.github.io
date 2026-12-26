@@ -146,10 +146,19 @@ const createParticles = (effect: Effect) =>
     animation: tumble calc(var(--sway-duration) * 2) linear var(--delay) infinite;
   }
 
-  /* Autumn leaves rock back and forth in time with the sideways movement */
-  .autumn :global(svg) {
-    --tilt: 55deg;
-    animation: rock var(--sway-duration) ease-in-out var(--delay) infinite alternate;
+  /* Autumn leaves rock back and forth in time with the sideways movement and turn over slowly.
+     Every other one turns the other way. */
+  .autumn {
+    :global(svg) {
+      --tilt: 55deg;
+      animation:
+        rock var(--sway-duration) ease-in-out var(--delay) infinite alternate,
+        turn-over calc(var(--sway-duration) * 2.5) linear var(--delay) infinite;
+    }
+
+    span:nth-child(even) :global(svg) {
+      animation-direction: alternate, reverse;
+    }
   }
 
   /* Bees fly across the page, every other one from right to left */
@@ -217,6 +226,16 @@ const createParticles = (effect: Effect) =>
     }
     to {
       transform: rotate(20deg) rotate3d(1, 0.5, 0.3, 1turn);
+    }
+  }
+
+  /* Uses the rotate property, so it can run together with rock, which uses transform */
+  @keyframes turn-over {
+    from {
+      rotate: 1 0.5 0 0turn;
+    }
+    to {
+      rotate: 1 0.5 0 1turn;
     }
   }
 
