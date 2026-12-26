@@ -2,7 +2,8 @@ name: Nightly rebuild
 
 # Removes expired news and special hours, and changes the theme with the season. This is a separate
 # file because GitHub disables scheduled workflows after 60 days without repository activity. In
-# deploy.yml that would also stop the deployment of new CMS changes.
+# deploy.yml that would also stop the deployment of new CMS changes. To prevent the disabling, the
+# keep-alive job adds an empty commit when nothing has changed for 50 days.
 on:
   schedule:
     - cron: "17 0 * * *"
@@ -16,3 +17,20 @@ jobs:
       pages: write
       id-token: write
     uses: ./.github/workflows/deploy.yml
+
+  keep-alive:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          days=$(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 ))
+          echo "Last commit: $days days ago"
+          if [ "$days" -ge 50 ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            # Keeps the author date, which the footer shows as the last update
+            git commit --allow-empty --date="$(git log -1 --format=%aI)" -m "Keep alive: $days days without changes"
+            git push
+          fi

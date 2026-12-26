@@ -4,7 +4,8 @@ import Strands from '../assets/strands.svg';
 
 // Date of the last commit, because every CMS save is one. The build date would change with
 // every nightly build.
-const lastCommit = execFileSync('git', ['log', '-1', '--format=%cI'], { encoding: 'utf8' }).trim();
+// The author date, because the empty commits of nightly.yml keep the one of the last real change
+const lastCommit = execFileSync('git', ['log', '-1', '--format=%aI'], { encoding: 'utf8' }).trim();
 const lastUpdated = new Intl.DateTimeFormat('de-DE', {
   day: '2-digit',
   month: '2-digit',
