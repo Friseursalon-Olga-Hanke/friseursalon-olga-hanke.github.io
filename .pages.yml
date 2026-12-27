@@ -4,15 +4,13 @@
 # entry was saved before. contact.json and gallery.json are left out on purpose.
 
 # Photos for the news. "output" is the path as src/data/photos.ts looks it up, not a public URL.
-# HEIC photos from iPhones are converted in the build, see src/integrations/heicPhotos.ts.
+# HEIC photos from iPhones are converted in the build, see src/integrations/newsPhotos.ts.
 media:
   - name: news
     label: Fotos für Aktuelles
     input: src/assets/news
     output: /src/assets/news
     extensions: [jpg, jpeg, png, webp, heic, heif]
-    # Phones often reuse names like image.jpg
-    rename: random
     maxsize: 20MB
 
 content:

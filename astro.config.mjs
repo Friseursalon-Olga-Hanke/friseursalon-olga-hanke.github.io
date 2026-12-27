@@ -1,11 +1,11 @@
 // @ts-check
 import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
-import heicPhotos from "./src/integrations/heicPhotos.ts";
+import newsPhotos from "./src/integrations/newsPhotos.ts";
 
 export default defineConfig({
   site: "https://friseursalon-olga-hanke.github.io",
-  integrations: [heicPhotos()],
+  integrations: [newsPhotos()],
   vite: {
     plugins: [tailwindcss()],
   },

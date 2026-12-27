@@ -19,7 +19,7 @@ bookings or products. Astro, static output, deployed to GitHub Pages.
 - Ship no client JS except the small script for the arrows of the carousels (news and photos).
 - Gallery photos live in `src/assets/gallery`. Commit them reduced and without metadata (GPS),
   never the original files from the phone. `src/assets/news` holds the owner's uploads from
-  the CMS. HEIC ones are converted in the build (`src/integrations/heicPhotos.ts`).
+  the CMS. The build makes working copies and converts HEIC (`src/integrations/newsPhotos.ts`).
 - No cookies, no external embeds or requests (Google Fonts, embedded Maps, analytics).
   Anything like that requires updating the privacy page.
 - Impressum and Datenschutz are legally required. Keep them and keep them in sync with

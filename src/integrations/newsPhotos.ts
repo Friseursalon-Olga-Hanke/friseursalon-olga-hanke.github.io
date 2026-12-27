@@ -1,22 +1,24 @@
-import { existsSync } from 'node:fs';
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { basename, dirname } from 'node:path';
+import { statSync } from 'node:fs';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 import decodeHeic from 'heic-decode';
 import sharp from 'sharp';
-import { convertedPath, isHeic } from '../data/heic';
+import { isHeic, preparedPath } from '../data/preparedPhoto';
 
-// iPhones save photos as HEIC, which neither browsers nor Astro can read. This turns the ones used
-// in the news into JPEGs before the build, so the owner can upload photos as they are.
-export default function heicPhotos(): AstroIntegration {
+const modified = (file: string) => statSync(file, { throwIfNoEntry: false })?.mtimeMs ?? 0;
+
+// Makes working copies of the photos used in the news, so the owner can upload them as they are:
+// with any file name and as HEIC, the format of iPhones, which neither browsers nor Astro can read.
+export default function newsPhotos(): AstroIntegration {
   return {
-    name: 'heic-photos',
+    name: 'news-photos',
     hooks: {
       'astro:config:setup': async ({ config, command, addWatchFile, logger }) => {
         if (command === 'preview') return;
         const newsFile = new URL('src/data/news.json', config.root);
-        // Restarts the dev server, so that new photos are converted as well
+        // Restarts the dev server, so that new photos are prepared as well
         addWatchFile(newsFile);
 
         // Skip expired entries. The day of tolerance is for the time zone of the build server.
@@ -24,15 +26,23 @@ export default function heicPhotos(): AstroIntegration {
         const entries: { image?: string | null; showUntil?: string | null }[] =
           JSON.parse(await readFile(newsFile, 'utf8')).news ?? [];
 
+        // Not as URLs, because file names from the owner may contain characters like %
+        const root = fileURLToPath(config.root);
         for (const { image, showUntil } of entries) {
-          if (!image || !isHeic(image) || (showUntil && showUntil < yesterday)) continue;
-          const source = fileURLToPath(new URL(`.${image}`, config.root));
-          const target = fileURLToPath(new URL(`.${convertedPath(image)}`, config.root));
-          // A missing photo is reported by loadPhoto
-          if (!existsSync(source) || existsSync(target)) continue;
+          if (!image || (showUntil && showUntil < yesterday)) continue;
+          const prepared = preparedPath(image);
+          if (prepared === image) continue;
+          const source = join(root, image);
+          const target = join(root, prepared);
+          // Up to date, or missing, which loadPhoto reports
+          if (modified(source) <= modified(target)) continue;
           await mkdir(dirname(target), { recursive: true });
-          await writeFile(target, await toJpeg(await readFile(source)));
-          logger.info(`Converted ${basename(source)}`);
+          if (isHeic(image)) {
+            await writeFile(target, await toJpeg(await readFile(source)));
+            logger.info(`Converted ${basename(source)}`);
+          } else {
+            await copyFile(source, target);
+          }
         }
       },
     },
