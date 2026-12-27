@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import contact from './contact.json';
 import design from './design.json';
+import gallery from './gallery.json';
 import hours from './hours.json';
 import news from './news.json';
 import services from './services.json';
@@ -48,6 +49,10 @@ const schema = z.strictObject({
         showUntil: optional(z.iso.date()),
       }),
     )
+    .nullish()
+    .transform((entries) => entries ?? []),
+  gallery: z
+    .array(z.strictObject({ image: z.string().trim().min(1), description: z.string().trim().min(1) }))
     .nullish()
     .transform((entries) => entries ?? []),
   contact: z.strictObject({
@@ -108,7 +113,15 @@ export type Font = z.infer<typeof schema>['font'];
 export type TimeRange = z.infer<typeof timeRange>;
 
 // One file per CMS menu entry, so saving one entry never conflicts with another
-const result = schema.safeParse({ ...contact, ...news, ...hours, ...team, ...services, ...design });
+const result = schema.safeParse({
+  ...contact,
+  ...news,
+  ...gallery,
+  ...hours,
+  ...team,
+  ...services,
+  ...design,
+});
 if (!result.success) {
   throw new Error(`Invalid data in src/data:\n${z.prettifyError(result.error)}`);
 }

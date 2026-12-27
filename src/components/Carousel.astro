@@ -1,0 +1,76 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  /** Used for the labels of the arrows, e.g. "Vorherige Meldung" */
+  itemName: string;
+  /** False for a single item: no arrows and no scroll region */
+  scrollable: boolean;
+}
+
+const { id, title, itemName, scrollable } = Astro.props;
+
+// The tabindex makes the carousel scrollable with the arrow keys.
+const scrollRegion = scrollable
+  ? ({ tabindex: 0, role: 'region', 'aria-label': `${title}, seitlich scrollbar` } as const)
+  : {};
+---
+
+<section id={id} class="pt-20 lg:pt-28" data-carousel={scrollable ? '' : undefined}>
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 sm:px-10 lg:px-16">
+    <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h2>
+    {/* Stays hidden without JS and when all items fit next to each other */}
+    {scrollable && (
+      <div data-arrows class="flex gap-2" hidden>
+        <button type="button" class="btn btn-circle btn-outline btn-primary" aria-label={`Vorherige ${itemName}`}>
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6" /></svg>
+        </button>
+        <button type="button" class="btn btn-circle btn-outline btn-primary" aria-label={`Nächste ${itemName}`}>
+          <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+        </button>
+      </div>
+    )}
+  </div>
+  {/* Spans the full page width so items are cut off by the screen edge, not in mid-page.
+      --edge keeps the first item aligned with the max-w-7xl content above. */}
+  <div
+    data-track
+    class="mt-8 flex snap-x snap-mandatory scroll-px-(--edge) gap-6 overflow-x-auto px-(--edge) [--edge:1.5rem] [scrollbar-width:none] sm:[--edge:2.5rem] lg:[--edge:max(4rem,calc((100%-80rem)/2+4rem))] [&::-webkit-scrollbar]:hidden"
+    {...scrollRegion}
+  >
+    <slot />
+  </div>
+</section>
+
+<script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+  for (const carousel of document.querySelectorAll('[data-carousel]')) {
+    const track = carousel.querySelector<HTMLElement>('[data-track]')!;
+    const arrows = carousel.querySelector<HTMLElement>('[data-arrows]')!;
+    const [previous, next] = arrows.querySelectorAll('button');
+
+    const update = () => {
+      const max = track.scrollWidth - track.clientWidth;
+      arrows.hidden = max <= 1;
+      previous.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft >= max - 1;
+    };
+
+    // The items can have different widths, so look up where the neighbour starts.
+    const move = (direction: 1 | -1) => {
+      const items = [...track.children] as HTMLElement[];
+      const starts = items.map((item) => item.offsetLeft - items[0].offsetLeft);
+      const left =
+        direction === 1
+          ? starts.find((start) => start > track.scrollLeft + 1)
+          : starts.findLast((start) => start < track.scrollLeft - 1);
+      track.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    previous.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, { passive: true });
+    new ResizeObserver(update).observe(track);
+  }
+</script>

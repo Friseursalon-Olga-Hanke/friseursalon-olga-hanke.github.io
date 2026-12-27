@@ -1,0 +1,35 @@
+---
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+import { salon } from '../data/salon';
+import Carousel from './Carousel.astro';
+
+// The keys look like the paths in gallery.json: /src/assets/gallery/salon.jpg
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/gallery/**/*.{jpg,jpeg,png,webp}',
+);
+
+const photos = salon.gallery.map(({ image, description }) => {
+  const load = files[image];
+  if (!load) throw new Error(`Image from src/data/gallery.json not found: ${image}`);
+  return { src: load(), description };
+});
+---
+
+{
+  photos.length > 0 && (
+    <Carousel id="salon" title="Unser Salon" itemName="Aufnahme" scrollable={photos.length > 1}>
+      {/* Same height for all, the width follows the format. 60vw lets the next photo
+          peek in on phones. 448px is the 28rem maximum. */}
+      {photos.map(({ src, description }) => (
+        <Image
+          src={src}
+          alt={description}
+          height={448}
+          densities={[1, 2]}
+          class="rounded-box h-[min(60vw,75svh,28rem)] w-auto max-w-none shrink-0 snap-start"
+        />
+      ))}
+    </Carousel>
+  )
+}

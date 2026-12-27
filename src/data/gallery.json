@@ -1,0 +1,28 @@
+{
+  "gallery": [
+    {
+      "image": "/src/assets/gallery/empfang.jpg",
+      "description": "Empfangstresen aus blauem Holz mit Blumen, Pflegeprodukten und Meisterbrief"
+    },
+    {
+      "image": "/src/assets/gallery/salon.jpg",
+      "description": "Blick in den Salon mit Korbsessel, Empfang und Arbeitsplätzen"
+    },
+    {
+      "image": "/src/assets/gallery/arbeitsplaetze.jpg",
+      "description": "Arbeitsplätze mit Spiegeln und Friseurstühlen"
+    },
+    {
+      "image": "/src/assets/gallery/kaminecke.jpg",
+      "description": "Kamin aus der Nähe, dahinter die Arbeitsplätze"
+    },
+    {
+      "image": "/src/assets/gallery/sitzecke.jpg",
+      "description": "Sitzecke mit Korbstühlen und rundem Tisch"
+    },
+    {
+      "image": "/src/assets/gallery/kamin.jpg",
+      "description": "Kamin mit Kerzen und Holzkorb"
+    }
+  ]
+}
