@@ -71,8 +71,6 @@ const schema = z.strictObject({
     wednesday: timeRanges,
     thursday: timeRanges,
     friday: timeRanges,
-    saturday: timeRanges,
-    sunday: timeRanges,
   }),
   specialHours: z
     .array(

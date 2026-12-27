@@ -61,8 +61,6 @@ content:
           - { name: wednesday, label: Mittwoch, component: timeRange }
           - { name: thursday, label: Donnerstag, component: timeRange }
           - { name: friday, label: Freitag, component: timeRange }
-          - { name: saturday, label: Samstag, component: timeRange }
-          - { name: sunday, label: Sonntag, component: timeRange }
       - name: specialHours
         label: Abweichende Zeiten (Urlaub, Feiertage)
         type: object
