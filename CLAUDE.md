@@ -17,7 +17,7 @@ bookings or products. Astro, static output, deployed to GitHub Pages.
   matching `.pages.yml` change.
 - The build validates the data files with a schema (time format, `from` before `to`,
   dates). Invalid data must fail the build, so the live site stays on the last good
-  version.
+  version. Exception: a missing or broken photo in the news is left out.
 - Ship no client JS except the small script for the arrows of the carousels (news and photos).
 - Gallery photos live in `src/assets/gallery`. Commit them reduced and without metadata (GPS),
   never the original files from the phone. `src/assets/news` holds the owner's uploads from

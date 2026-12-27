@@ -5,7 +5,11 @@ import { salon } from '../data/salon';
 import Carousel from './Carousel.astro';
 
 const photos = await Promise.all(
-  salon.gallery.map(async ({ image, description }) => ({ src: await loadPhoto(image), description })),
+  salon.gallery.map(async ({ image, description }) => {
+    const src = await loadPhoto(image);
+    if (!src) throw new Error(`Photo from src/data/gallery.json not found: ${image}`);
+    return { src, description };
+  }),
 );
 ---
 

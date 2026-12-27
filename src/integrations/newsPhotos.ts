@@ -1,5 +1,5 @@
 import { statSync } from 'node:fs';
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
@@ -34,19 +34,29 @@ export default function newsPhotos(): AstroIntegration {
           if (prepared === image) continue;
           const source = join(root, image);
           const target = join(root, prepared);
-          // Up to date, or missing, which loadPhoto reports
-          if (modified(source) <= modified(target)) continue;
-          await mkdir(dirname(target), { recursive: true });
-          if (isHeic(image)) {
-            await writeFile(target, await toJpeg(await readFile(source)));
-            logger.info(`Converted ${basename(source)}`);
-          } else {
-            await copyFile(source, target);
+          if (modified(source) && modified(source) <= modified(target)) continue;
+          // The owner may delete a photo that an entry still uses. That must not block the build,
+          // or other changes like new opening hours would not go live either.
+          try {
+            const file = await readFile(source);
+            const photo = isHeic(image) ? await toJpeg(file) : await checked(file);
+            await mkdir(dirname(target), { recursive: true });
+            await writeFile(target, photo);
+            logger.info(`Prepared ${basename(source)}`);
+          } catch (error) {
+            await rm(target, { force: true });
+            logger.warn(`Leaving out ${basename(source)}: ${error}`);
           }
         }
       },
     },
   };
+}
+
+/** Throws if the file is not a readable picture */
+async function checked(file: Buffer) {
+  await sharp(file).stats();
+  return file;
 }
 
 async function toJpeg(file: Buffer) {

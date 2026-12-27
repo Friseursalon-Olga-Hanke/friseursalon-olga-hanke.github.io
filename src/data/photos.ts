@@ -6,9 +6,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/{gallery,news-prepared}/**/*.{jpg,jpeg,png,webp}',
 );
 
-/** Loads a photo by its path. A missing file fails the build. */
+/** Loads a photo by its path. The result is undefined if the file is missing. */
 export async function loadPhoto(path: string) {
-  const load = files[preparedPath(path)];
-  if (!load) throw new Error(`Photo from src/data not found: ${path}`);
-  return (await load()).default;
+  return (await files[preparedPath(path)]?.())?.default;
 }
