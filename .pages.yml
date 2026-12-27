@@ -37,7 +37,7 @@ content:
             required: true
           - name: image
             label: Foto (kann leer bleiben)
-            description: Am besten im Hochformat, das passt neben den Text. Bei iPhone-Fotos bleibt die Vorschau hier je nach Browser leer, auf der Website erscheinen sie trotzdem. Personen nur mit deren Einwilligung zeigen. Hochgeladene Fotos sind öffentlich und bleiben auch nach dem Löschen im Archiv abrufbar.
+            description: Fotos im Hochformat. Personen nur mit Einverständnis!
             type: image
             options:
               media: news
