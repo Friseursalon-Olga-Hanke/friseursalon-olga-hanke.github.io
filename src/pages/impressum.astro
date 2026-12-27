@@ -3,7 +3,7 @@ import LegalContact from '../components/LegalContact.astro';
 import { salon } from '../data/salon';
 import LegalLayout from '../layouts/LegalLayout.astro';
 
-const { vatId } = salon.contact;
+const { owner, vatId } = salon.contact;
 ---
 
 <LegalLayout title="Impressum">
@@ -20,4 +20,7 @@ const { vatId } = salon.contact;
 
   <h2>Technische Betreuung der Website</h2>
   <p><a href="https://hankvananhalt.github.io/" rel="noopener">HÆNK</a></p>
+
+  <h2>Bildnachweis</h2>
+  <p>Fotos: © {owner}</p>
 </LegalLayout>
