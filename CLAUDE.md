@@ -17,8 +17,8 @@ bookings or products. Astro, static output, deployed to GitHub Pages.
   dates). Invalid data must fail the build, so the live site stays on the last good
   version.
 - Ship no client JS except the small script for the arrows of the carousels (news and photos).
-- Photos live in `src/assets/gallery`. Commit them reduced and without metadata (GPS), never the
-  original files from the phone.
+- Gallery photos live in `src/assets/gallery`. Commit them reduced and without metadata (GPS),
+  never the original files from the phone. `src/assets/news` holds the owner's uploads from the CMS.
 - No cookies, no external embeds or requests (Google Fonts, embedded Maps, analytics).
   Anything like that requires updating the privacy page.
 - Impressum and Datenschutz are legally required. Keep them and keep them in sync with

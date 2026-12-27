@@ -3,6 +3,19 @@
 # Every menu entry has its own file. With a shared one, the CMS reports a conflict whenever another
 # entry was saved before. contact.json and gallery.json are left out on purpose.
 
+# Photos for the news. "output" is the path as src/data/photos.ts looks it up, not a public URL.
+# Don't add HEIC: because it is missing, Safari converts such photos to JPEG when they are chosen
+# with the upload button. Files dropped onto the field are not converted.
+media:
+  - name: news
+    label: Fotos für Aktuelles
+    input: src/assets/news
+    output: /src/assets/news
+    extensions: [jpg, jpeg, png, webp]
+    # Phones often reuse names like image.jpg
+    rename: random
+    maxsize: 20MB
+
 content:
   - name: news
     label: Aktuelles
@@ -25,6 +38,12 @@ content:
             label: Text
             type: text
             required: true
+          - name: image
+            label: Foto (kann leer bleiben)
+            description: Am besten im Hochformat, das passt neben den Text. Bitte über „Upload“ auswählen, nicht in das Feld ziehen. Personen nur mit deren Einwilligung zeigen. Hochgeladene Fotos sind öffentlich und bleiben auch nach dem Löschen im Archiv abrufbar.
+            type: image
+            options:
+              media: news
           - name: showUntil
             label: Anzeigen bis (leer lassen für unbegrenzt)
             type: date

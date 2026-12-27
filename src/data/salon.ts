@@ -46,6 +46,7 @@ const schema = z.strictObject({
       z.strictObject({
         title: z.string().trim().min(1),
         text: z.string().trim().min(1),
+        image: optional(z.string().trim()),
         showUntil: optional(z.iso.date()),
       }),
     )

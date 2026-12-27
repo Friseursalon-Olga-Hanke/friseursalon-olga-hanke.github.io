@@ -1,30 +1,64 @@
 ---
+import { Image } from 'astro:assets';
+import { loadPhoto } from '../data/photos';
 import { salon, today } from '../data/salon';
 import Carousel from './Carousel.astro';
 
 // The CMS appends new entries at the end of the list, so reverse it to show the newest first.
-const news = salon.news
-  .filter(({ showUntil }) => !showUntil || showUntil >= today)
-  .toReversed();
+// Photos are only loaded for visible entries, so a deleted one in an expired entry does no harm.
+const news = await Promise.all(
+  salon.news
+    .filter(({ showUntil }) => !showUntil || showUntil >= today)
+    .toReversed()
+    .map(async ({ image, ...entry }) => ({ ...entry, photo: image && (await loadPhoto(image)) })),
+);
 const isCarousel = news.length > 1;
+// Cards share the same height, but next to a photo the short ones would look empty
+const hasPhotos = news.some(({ photo }) => photo);
 ---
 
 {
   news.length > 0 && (
     <Carousel id="aktuelles" title="Aktuelles" itemName="Meldung" scrollable={isCarousel}>
-      {news.map(({ title, text }) => (
-        <article
-          class:list={[
-            'card card-border border-primary/25 bg-base-100/65',
-            isCarousel ? 'w-[85%] shrink-0 snap-start md:w-2/5' : 'max-w-2xl',
-          ]}
-        >
-          <div class="card-body sm:p-8">
-            <h3 class="card-title text-xl">{title}</h3>
-            <p class="text-lg leading-relaxed whitespace-pre-line">{text}</p>
-          </div>
-        </article>
-      ))}
+      {news.map(({ title, text, photo }) => {
+        // Portrait photos go next to the text if there is room, so that they don't need cropping.
+        // Landscape photos are cropped a little at the top and bottom to keep the card compact.
+        const isPortrait = photo && photo.height > photo.width;
+        return (
+          <article
+            class:list={[
+              'card card-border border-primary/25 bg-base-100/65 overflow-hidden',
+              isPortrait && 'sm:flex-row',
+              hasPhotos && 'self-start',
+              isCarousel
+                ? 'w-[85%] shrink-0 snap-start md:w-2/5'
+                : photo && !isPortrait
+                  ? 'max-w-md'
+                  : 'max-w-2xl',
+            ]}
+          >
+            {/* The text next to the photo says what it is about, so it needs no description */}
+            {photo && (
+              <Image
+                src={photo}
+                alt=""
+                width={672}
+                densities={[1, 2]}
+                class:list={[
+                  'w-full object-cover',
+                  isPortrait
+                    ? 'max-h-[70svh] sm:max-h-none sm:w-2/5 sm:shrink-0 sm:self-start'
+                    : 'max-h-64',
+                ]}
+              />
+            )}
+            <div class="card-body sm:p-8">
+              <h3 class="card-title text-xl">{title}</h3>
+              <p class="text-lg leading-relaxed whitespace-pre-line">{text}</p>
+            </div>
+          </article>
+        );
+      })}
     </Carousel>
   )
 }
