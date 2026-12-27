@@ -4,14 +4,13 @@
 # entry was saved before. contact.json and gallery.json are left out on purpose.
 
 # Photos for the news. "output" is the path as src/data/photos.ts looks it up, not a public URL.
-# Don't add HEIC: because it is missing, Safari converts such photos to JPEG when they are chosen
-# with the upload button. Files dropped onto the field are not converted.
+# HEIC photos from iPhones are converted in the build, see src/integrations/heicPhotos.ts.
 media:
   - name: news
     label: Fotos für Aktuelles
     input: src/assets/news
     output: /src/assets/news
-    extensions: [jpg, jpeg, png, webp]
+    extensions: [jpg, jpeg, png, webp, heic, heif]
     # Phones often reuse names like image.jpg
     rename: random
     maxsize: 20MB
@@ -40,7 +39,7 @@ content:
             required: true
           - name: image
             label: Foto (kann leer bleiben)
-            description: Am besten im Hochformat, das passt neben den Text. Falls das Hineinziehen nicht klappt, bitte über „Upload“ auswählen. Personen nur mit deren Einwilligung zeigen. Hochgeladene Fotos sind öffentlich und bleiben auch nach dem Löschen im Archiv abrufbar.
+            description: Am besten im Hochformat, das passt neben den Text. Bei iPhone-Fotos bleibt die Vorschau hier je nach Browser leer, auf der Website erscheinen sie trotzdem. Personen nur mit deren Einwilligung zeigen. Hochgeladene Fotos sind öffentlich und bleiben auch nach dem Löschen im Archiv abrufbar.
             type: image
             options:
               media: news

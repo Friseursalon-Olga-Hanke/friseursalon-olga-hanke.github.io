@@ -2,6 +2,8 @@
 dist/
 # generated types
 .astro/
+# JPEGs made from HEIC photos
+src/assets/news-converted/
 
 # dependencies
 node_modules/
