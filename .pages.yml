@@ -40,7 +40,7 @@ content:
             required: true
           - name: image
             label: Foto (kann leer bleiben)
-            description: Am besten im Hochformat, das passt neben den Text. Bitte über „Upload“ auswählen, nicht in das Feld ziehen. Personen nur mit deren Einwilligung zeigen. Hochgeladene Fotos sind öffentlich und bleiben auch nach dem Löschen im Archiv abrufbar.
+            description: Am besten im Hochformat, das passt neben den Text. Falls das Hineinziehen nicht klappt, bitte über „Upload“ auswählen. Personen nur mit deren Einwilligung zeigen. Hochgeladene Fotos sind öffentlich und bleiben auch nach dem Löschen im Archiv abrufbar.
             type: image
             options:
               media: news
