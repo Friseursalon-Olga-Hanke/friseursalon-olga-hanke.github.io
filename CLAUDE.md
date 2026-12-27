@@ -10,6 +10,8 @@ bookings or products. Astro, static output, deployed to GitHub Pages.
   technical and edits it through Pages CMS (`.pages.yml`); every save is a commit that
   triggers the deploy. `contact.json` is fixed and not in the CMS. `gallery.json` isn't either,
   because the photos need to be checked and prepared first.
+- The CMS commits to `main` at any time. Run `git pull --ff-only` once at the start of a
+  session, without asking, and `git pull --rebase` right before every push.
 - Keep the data structure form-friendly: named fields and lists of objects
   (e.g. `{ from, to }`), no nested arrays or tuples. Any structure change needs a
   matching `.pages.yml` change.
