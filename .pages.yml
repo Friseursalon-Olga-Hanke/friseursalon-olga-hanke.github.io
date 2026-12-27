@@ -7,7 +7,7 @@
 # HEIC photos from iPhones are converted in the build, see src/integrations/newsPhotos.ts.
 media:
   - name: news
-    label: Fotos für Aktuelles
+    label: Verwendete Fotos
     input: src/assets/news
     output: /src/assets/news
     extensions: [jpg, jpeg, png, webp, heic, heif]
