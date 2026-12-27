@@ -1,14 +1,26 @@
 ---
-// Address, phone and opening hours in a format that search engines read (schema.org).
+// Site name, address, phone and opening hours in a format that search engines read (schema.org).
 // This is data and not a script, so nothing runs in the browser.
 import { salon, specialHours } from '../data/salon';
 
 const { contact, hours } = salon;
 
-const data = {
+const name = 'Friseursalon Olga Hanke';
+
+// The name Google shows above the address in the results, otherwise it says "GitHub" there
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name,
+  // Second choice, if Google doesn't accept the name
+  alternateName: Astro.site?.hostname,
+  url: Astro.site,
+};
+
+const hairSalon = {
   '@context': 'https://schema.org',
   '@type': 'HairSalon',
-  name: 'Friseursalon Olga Hanke',
+  name,
   url: Astro.site,
   telephone: contact.phone.replace(/[^\d+]/g, '').replace(/^0/, '+49'),
   address: {
@@ -37,7 +49,8 @@ const data = {
     })),
   ),
 };
-const json = JSON.stringify(data).replaceAll('<', '\\u003c');
+const toJson = (data: object) => JSON.stringify(data).replaceAll('<', '\\u003c');
 ---
 
-<script is:inline type="application/ld+json" set:html={json} />
+<script is:inline type="application/ld+json" set:html={toJson(website)} />
+<script is:inline type="application/ld+json" set:html={toJson(hairSalon)} />
