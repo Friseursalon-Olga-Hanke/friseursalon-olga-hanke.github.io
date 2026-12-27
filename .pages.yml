@@ -1,19 +1,7 @@
 # Pages CMS form for the JSON files in src/data. Keep in sync with the schema in src/data/salon.ts.
 # Labels are German because the salon owner edits the content here.
 # Every menu entry has its own file. With a shared one, the CMS reports a conflict whenever another
-# entry was saved before. contact.json is left out on purpose because it is fixed.
-
-# Photos for the gallery. "output" is the path as Gallery.astro looks it up, not a public URL.
-# Browsers can't show HEIC, so only allow formats that Astro can process.
-media:
-  - name: gallery
-    label: Hochgeladene Bilder
-    input: src/assets/gallery
-    output: /src/assets/gallery
-    extensions: [jpg, jpeg, png, webp]
-    # Phones often reuse names like image.jpg
-    rename: random
-    maxsize: 20MB
+# entry was saved before. contact.json and gallery.json are left out on purpose.
 
 content:
   - name: news
@@ -41,32 +29,6 @@ content:
             label: Anzeigen bis (leer lassen für unbegrenzt)
             type: date
             default: ''
-
-  - name: gallery
-    label: Bilder
-    type: file
-    path: src/data/gallery.json
-    fields:
-      - name: gallery
-        label: false
-        description: Die Bilder erscheinen auf der Website in dieser Reihenfolge. Bitte nur Fotos aus dem Salon hochladen und Personen nur mit deren Einwilligung zeigen. Hochgeladene Bilder sind öffentlich und bleiben auch nach dem Löschen im Archiv abrufbar.
-        type: object
-        list:
-          collapsible:
-            summary: '{description}'
-        fields:
-          - name: image
-            label: Bild
-            description: JPG, PNG oder WebP, höchstens 20 MB.
-            type: image
-            required: true
-            options:
-              media: gallery
-          - name: description
-            label: Beschreibung
-            description: Kurz sagen, was zu sehen ist. Wird Blinden vorgelesen und hilft Google.
-            type: string
-            required: true
 
   - name: hours
     label: Öffnungszeiten

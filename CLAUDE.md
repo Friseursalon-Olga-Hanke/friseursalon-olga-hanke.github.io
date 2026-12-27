@@ -8,7 +8,8 @@ bookings or products. Astro, static output, deployed to GitHub Pages.
 - All content lives in `src/data`, one JSON file per CMS menu entry. Don't let two entries
   share a file, or the CMS reports a conflict on every second save. The owner is not
   technical and edits it through Pages CMS (`.pages.yml`); every save is a commit that
-  triggers the deploy. `contact.json` is fixed and not in the CMS.
+  triggers the deploy. `contact.json` is fixed and not in the CMS. `gallery.json` isn't either,
+  because the photos need to be checked and prepared first.
 - Keep the data structure form-friendly: named fields and lists of objects
   (e.g. `{ from, to }`), no nested arrays or tuples. Any structure change needs a
   matching `.pages.yml` change.
