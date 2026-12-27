@@ -13,6 +13,23 @@ const days = [
   { name: 'Sonntag', ranges: hours.sunday },
 ];
 
+// Consecutive days with the same hours share a row
+const groups: { names: string[]; ranges: TimeRange[] }[] = [];
+for (const { name, ranges } of days) {
+  const last = groups.at(-1);
+  if (last && JSON.stringify(last.ranges) === JSON.stringify(ranges)) last.names.push(name);
+  else groups.push({ names: [name], ranges });
+}
+const rows = groups.map(({ names, ranges }) => ({
+  name: names.length > 2 ? `${names[0]} bis ${names.at(-1)}` : names.join(', '),
+  ranges,
+}));
+
+// Public holidays join the last row if it is a closed one
+const lastRow = rows.at(-1)!;
+if (lastRow.ranges.length === 0) lastRow.name += ', Feiertage';
+else rows.push({ name: 'Feiertage', ranges: [] });
+
 const dateFormat = new Intl.DateTimeFormat('de-DE', {
   day: '2-digit',
   month: '2-digit',
@@ -31,7 +48,7 @@ const phoneHref = `tel:${contact.phone.replace(/[^\d+]/g, '')}`;
       <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">Öffnungszeiten</h2>
       <dl class="divide-base-content/15 mt-6 divide-y text-lg">
         {
-          days.map(({ name, ranges }) => (
+          rows.map(({ name, ranges }) => (
             <div class="flex justify-between gap-6 py-3">
               <dt>{name}</dt>
               <dd class="text-right tabular-nums">
