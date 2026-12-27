@@ -52,9 +52,9 @@ const hasPhotos = news.some(({ photo }) => photo);
                 ]}
               />
             )}
-            <div class="card-body sm:p-8">
+            <div class:list={['card-body sm:p-8', isPortrait && 'justify-center']}>
               <h3 class="card-title text-xl">{title}</h3>
-              <p class="text-lg leading-relaxed whitespace-pre-line">{text}</p>
+              <p class="grow-0 text-lg leading-relaxed whitespace-pre-line">{text}</p>
             </div>
           </article>
         );
